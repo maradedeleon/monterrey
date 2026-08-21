@@ -1,0 +1,38 @@
+<p>
+  <b>Fecha:</b>
+  <%=h @movimiento.fecha %>
+</p>
+
+<p>
+  <b>Inventario:</b>
+  <%=h @movimiento.inventario_id %>
+</p>
+
+<p>
+  <b>Unidades:</b>
+  <%=h @movimiento.unidades %>
+</p>
+
+<p>
+  <b>Saldo unidades:</b>
+  <%=h @movimiento.saldo_unidades %>
+</p>
+
+<p>
+  <b>Tarimas:</b>
+  <%=h @movimiento.tarimas %>
+</p>
+
+<p>
+  <b>Saldo tarimas:</b>
+  <%=h @movimiento.saldo_tarimas %>
+</p>
+
+<p>
+  <b>Documento:</b>
+  <%=h @movimiento.documento %>
+</p>
+
+
+<%= link_to 'Edit', edit_movimiento_path(@movimiento) %> |
+<%= link_to 'Back', movimientos_path %>

@@ -1,0 +1,19 @@
+<h1>Bodega</h1>
+
+<% form_for(@bodega) do |f| %>
+  <%= f.error_messages %>
+
+  <p>
+    <%= f.label :nombre %><br />
+    <%= f.text_field :nombre %>
+  </p>
+  <p>
+    <%= f.label :descripcion %><br />
+    <%= f.text_field :descripcion %>
+  </p>
+  <p>
+    <%= f.submit 'Grabar' %>
+  </p>
+<% end %>
+
+<%= link_to 'Regresar', bodegas_path %>

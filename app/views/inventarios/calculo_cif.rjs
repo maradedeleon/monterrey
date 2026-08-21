@@ -1,0 +1,2 @@
+page << "document.forms[0].inventario_cif_total.value=document.forms[0].inventario_valor_cif.value*document.forms[0].inventario_unidades.value"
+

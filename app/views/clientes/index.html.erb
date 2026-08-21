@@ -1,0 +1,36 @@
+<h1>Clientes</h1>
+<% if session[:usuario].permiso==0%>
+   <a href="/contactos">Ver Cont&aacute;ctos</a>
+<% end %>
+<table>
+  <tr>
+    <th>Nombre</th>
+<% if session[:usuario].permiso==0%>
+    <th>Direccion</th>
+    <th>Email</th>
+    <th>Tel&eacute;fono</th>
+    <th>Divisi&oacute;n</th>
+    <th>Contactos</th>
+<% end %>
+  </tr>
+
+<% @clientes.each do |cliente| %>
+  <tr>
+    <td><%= link_to cliente.nombre, cliente %></td>
+<% if session[:usuario].permiso==0%>
+    <td><%=h cliente.direccion %></td>
+    <td><%=h cliente.email %></td>
+    <td><%=h cliente.telefono %></td>
+    <td><%=h cliente.division %></td>
+    <td><%=lista cliente.contactos.collect(&:nombre) %></td>
+
+    <td><%= link_to image_tag("x.png"), cliente, :confirm => 'Está seguro de eliminarlo?', :method => :delete %></td>
+<% end %>
+  </tr>
+<% end %>
+</table>
+
+<br />
+<% if session[:usuario].permiso==0%>
+	<%=button_to 'Agregar Cliente', new_cliente_path %>
+<% end %>

@@ -1,0 +1,47 @@
+# Read about fixtures at http://ar.rubyonrails.org/classes/Fixtures.html
+
+one:
+  clinte_id: 1
+  descripcion: MyText
+  no_pedido: MyString
+  factura: MyString
+  ingreso: 2010-12-15
+  poliza: MyString
+  orden_ml: MyString
+  unidades: 1
+  tarimas: 1
+  lotes: MyString
+  peso_total: 1.5
+  observ: MyText
+  poliza_salida: MyString
+  fecha_salida: 2010-12-15
+  posicion: MyString
+  fecha_vencimiento: 2010-12-15
+  bodega_id: 1
+  saldo_unidades: 1
+  saldo_tarimas: 1
+  fecha_saldo: 2010-12-15
+  danos: 1
+
+two:
+  clinte_id: 1
+  descripcion: MyText
+  no_pedido: MyString
+  factura: MyString
+  ingreso: 2010-12-15
+  poliza: MyString
+  orden_ml: MyString
+  unidades: 1
+  tarimas: 1
+  lotes: MyString
+  peso_total: 1.5
+  observ: MyText
+  poliza_salida: MyString
+  fecha_salida: 2010-12-15
+  posicion: MyString
+  fecha_vencimiento: 2010-12-15
+  bodega_id: 1
+  saldo_unidades: 1
+  saldo_tarimas: 1
+  fecha_saldo: 2010-12-15
+  danos: 1

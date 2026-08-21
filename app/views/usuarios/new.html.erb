@@ -1,0 +1,44 @@
+<h1>Usuarios</h1>
+
+<% form_for(@usuario) do |f| %>
+  <%= f.error_messages %>
+    <p>
+    Usuario<br />
+    <%= f.text_field :usu %>
+  </p>
+  <p>
+    <%= f.label :email %><br />
+    <%= f.text_field :email %>
+  </p>
+  <p>
+    <%= f.label :email, "Confirmaci&oacute;n de email" %><br />
+    <%= f.text_field :email_confirmation, :value => ""  %>
+  </p>
+  
+  <p>
+    <%= f.label :clave %><br />
+    <%= f.password_field :clave_pedida, :value => ""  %>
+  </p>
+  <p>
+    <%= f.label :clave, "Confirmaci&oacute;n de Clave" %><br />
+    <%= f.password_field :clave_pedida_confirmation, :value => "" %>
+  </p>
+  <p>
+    <%= f.label :permiso %><br />
+     <%= f.select :permiso, @usuario.permiso_hash if session[:usuario].permiso!=1%>
+    <%= f.select :permiso, @usuario.permiso_usuario_hash if session[:usuario].permiso==1%>
+  </p>
+    <p>Empresa<br />
+	<%= collection_select(:usuario, :cliente_id, Cliente.nombres_ordenados,:id, :nombre, {:include_blank => 'Todos'}) if session[:usuario].permiso!=1%>
+	<%= collection_select(:usuario, :cliente_id, Cliente.nombres_ordenados,:id, :nombre) if session[:usuario].permiso==1%>
+   </p>
+   </p>
+
+
+
+  <p>
+    <%= f.submit 'Crear' %>
+  </p>
+<% end %>
+
+<%= link_to 'Regresar', usuarios_path %>

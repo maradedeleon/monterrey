@@ -1,0 +1,43 @@
+<table border="1" width="95%" style="font-size: 12px">
+ <tr align="center"><th colspan="3" id="titu">P&oacute;liza</th><th colspan="11" id="titu">Producto</th></tr>
+  <tr align="center">
+
+	   <th>Fecha</th>
+  	<th>P&oacute;liza</th>
+	<th>Registro</th>
+	<th>Unidades</th>
+	<th>Tarimas</th>
+	<th>Peso Unitario</th>
+	<th>Peso Total</th>
+	<th>Valor CIF</th>
+	 <th></th>
+  </tr>
+ <% @detalles.each do |detalle| %> 
+ 	<tr align="center"> 
+
+		<td><%= fesp detalle.fecha %></td>
+	  	<td><%=h detalle.poliza %></td>
+	  	<td><%=h detalle.orden_ml %></td>
+	  	<td><%=h detalle.unidades %></td>
+	  	<td><%=h detalle.tarimas %></td>
+	  	<td><%=h detalle.peso_unitario %></td>
+	 		<td><%=h detalle.peso_total rescue nil%></td>
+	  	<td><%=h detalle.valor_cif %></td>
+
+		<td><%= link_to image_tag("x.png"), detalle, :confirm => 'Está seguro de eliminarlo?', :method => :delete %></td>
+	</tr>
+
+<% end %>
+<tr>
+
+				<th colspan=2>Totales ...</th>
+	  	<th><%=h @detalles.size %></th>
+	  	<th><%=h @detalles.collect(&:unidades).sum rescue nil %></th>
+	  	<th><%=h @detalles.collect(&:tarimas).sum rescue nil%></th>
+	  	<th></th>
+    <th><%=h @detalles.collect(&:peso_total).sum rescue nil%></th>
+	  	<th><%=h @detalles.collect(&:valor_cif).sum rescue nil%></th>
+    	<th></th>
+	 			
+</tr>
+</table>

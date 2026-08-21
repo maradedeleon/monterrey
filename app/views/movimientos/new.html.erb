@@ -1,0 +1,9 @@
+
+<% form_for(@movimiento) do |f| %>
+  <%= f.error_messages %>
+  <%= render :partial=>"edit", :locals=>{:f=>f} %>
+    <%= f.submit 'Añadir Registro' %>
+  </p>
+<% end %>
+
+

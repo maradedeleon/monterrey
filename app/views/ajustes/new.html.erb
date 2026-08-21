@@ -1,0 +1,27 @@
+<h1>Ajuste</h1>
+  <% po=Inventario.find(params[:inventario])%>
+<% form_for(@ajuste) do |f| %>
+  <%= f.error_messages %>
+<%= f.hidden_field :inventario_id %>
+<table border="1">
+<tr>
+<th>Póliza</th>
+<th>Inventario</th>
+<th>Fecha</th>
+<th>Tarimas</th>
+</tr>
+<tr>
+<td><%= po.poliza %></td>
+<td><%= @ajuste.inventario_id %></td>
+<td><%= f.date_select :fecha %></td>
+<td><%= f.text_field :tarimas, :size=>2 %><%= po.saldo_tarimas%>/<%= po.tarimas %></td>
+</tr>
+</table>
+
+
+  <p>
+    <%= f.submit 'Grabar' %>
+  </p>
+<% end %>
+
+

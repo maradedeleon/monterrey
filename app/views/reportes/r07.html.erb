@@ -1,0 +1,120 @@
+
+<center>
+<table>
+<tr><td></td>
+<td align="Center">
+
+  <h1>Reporte de Daños</h1>
+  <h1>Monterrey Logistics de Guatemala, S.A.</h1>
+  <% if @cliente_id!="" %>
+	<h2>CLIENTE: <%= @inventarios.first.cliente.nombre rescue nil %></h2>
+  <% end %>
+  <% if @descripcion!="" %>
+	<h2>PRODUCTO: <%= @inventarios.first.descripcion rescue nil %></h2>
+  <% end %>
+  
+<% a=0 %>
+  </td>
+</tr>
+<tr><td colspan="2">
+ <table id="tabrepo">
+   
+  <tr>
+    <td> </td>
+<% if @cliente_id=="" %>
+	<th>Cliente</th>
+<% end %>
+
+
+<% if @descripcion=="" %>	
+    <th>Descripción</th>
+<% end %>
+	<th>Bodega</th>
+   	<th>Fecha</th>
+	<th>Documento</th>
+	<th colspan="3">Unidades<br />Saldo/Entradas</th>
+	<th colspan="3">Tarimas<br />Saldo/Entradas</th>
+	<th>Lote</th>
+	<th>Peso Total</th>
+	<th>Observaciones</th>
+  </tr>
+  <% desc="" %>
+  <% uni=0 %>
+  <% tari=0 %>
+  <% peso=0 %>
+  <% sal_uni=0 %>
+  <% sal_tari=0 %>
+  <% if @inventarios %>
+  <% for inventario in @inventarios %>
+  
+
+   <% if desc!="" %>
+     <% if desc!=inventario.descripcion %>
+     <tr><td></td>
+	<td colspan="<%= @columnas %>"></td>
+	<th align="right">Totales</th>
+	<td></td>
+	<th><%= sal_uni%></th><th>/</th><th><%= uni%></td>
+	<th><%= sal_tari%></th><th>/</th><th><%= tari%></td>
+	<td></td>
+	<th align="right"><%= peso%></th>
+	  <% uni=0 %>
+  	  <% tari=0 %>
+	  <% peso=0 %>
+	  <% sal_uni=0 %>
+	  <% sal_tari=0 %>
+
+     </tr>        
+     <% end %>
+  <% end %>
+    <tr>
+	<td><%= a=a+1 %></td>
+	
+<% if @cliente_id=="" %>
+	<td><%= inventario.cliente.nombre rescue " "%></td>
+<% end %>
+
+<% if @descripcion=="" %>
+    <td><%= inventario.descripcion rescue " "%></td>
+<% end %>
+ 	  <% uni+=inventario.unidades rescue 0%>
+  	  <% tari+=inventario.tarimas rescue 0%>
+	  <% peso+=inventario.peso_total rescue 0 %>
+	  <% sal_uni+=inventario.saldo_unidades rescue 0 %>
+	  <% sal_tari+=inventario.saldo_tarimas rescue 0%>
+	<td><%= inventario.bodega_texto rescue " "%></td>
+   	<td align="center"><%= fesp inventario.ingreso  rescue " "%></td>
+	<td><%= inventario.documentor rescue " "%></td>
+	<td align="right"><%= inventario.saldo_unidades rescue " "%></td>
+	<td align="right">/</td>
+	<td align="right"><%= inventario.unidades rescue " "%></td>
+	<td align="right"><%= inventario.saldo_tarimas rescue " "%></td>
+	<td align="right">/</td>
+	<td align="right"><%= inventario.tarimas rescue " "%></td>
+	<td><%= inventario.lote rescue " "%></td>
+	<td align="right"><%= inventario.peso_total rescue " "%></td>
+    <td><%= inventario.observ rescue " "%></td>
+    </tr>
+<%desc=inventario.descripcion%>
+
+
+
+
+
+  <% end %>
+<% end %>
+ <tr><td></td>
+	<td colspan="<%= @columnas %>"></td>
+	<th align="right">Totales</th>
+	<td></td>
+	<th><%= sal_uni%></th><th>/</th><th><%= uni%></th>
+	<th><%= sal_tari%></th><th>/</th><th><%= tari%></th>
+	<td></td>
+	<th align="right"><%= peso%></th>
+	 
+     </tr>     
+  </table> 
+</td></tr>
+
+
+  </center>

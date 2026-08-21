@@ -1,0 +1,47 @@
+# Read about fixtures at http://ar.rubyonrails.org/classes/Fixtures.html
+
+one:
+  inventario_id: 1
+  poliza: MyString
+  orden_ml: MyString
+  unidades: 1
+  tarimas: 1
+  peso_unitario: 1.5
+  peso_total: 1.5
+  observ: MyText
+  fecha: 2011-01-27 14:31:19
+  piloto: MyString
+  placas_vehiculo: MyString
+  placas_tc: MyString
+  tipo_transporte: 1
+  transaccion: MyString
+  cuadrilla: 1
+  contenedor: MyString
+  cant_contenedores: 1
+  precio_unitario: 1.5
+  valor_cif: 1.5
+  status: 1
+  marchamo_sat: MyString
+
+two:
+  inventario_id: 1
+  poliza: MyString
+  orden_ml: MyString
+  unidades: 1
+  tarimas: 1
+  peso_unitario: 1.5
+  peso_total: 1.5
+  observ: MyText
+  fecha: 2011-01-27 14:31:19
+  piloto: MyString
+  placas_vehiculo: MyString
+  placas_tc: MyString
+  tipo_transporte: 1
+  transaccion: MyString
+  cuadrilla: 1
+  contenedor: MyString
+  cant_contenedores: 1
+  precio_unitario: 1.5
+  valor_cif: 1.5
+  status: 1
+  marchamo_sat: MyString

@@ -1,0 +1,79 @@
+
+<% if session[:usuario].permiso==0%>
+<table>
+<tr>
+<th colspan="5" id="titu">Cliente</th>
+</tr>
+<tr>
+	<th> Nombre</th>
+	<th> Direcci&oacute;n </th>
+	<th> Tel&eacute;fono</th>
+	<th> Divisi&oacute;n </th>
+	<th></th>
+</tr>
+<tr>
+	<td><%=h @cliente.nombre %></td>
+	<td><%=h @cliente.direccion %></td>
+	<td><%=h @cliente.telefono %></td>
+	<td><%=h @cliente.division %></td>
+		<td>
+		<% for contacto in @cliente.contactos %>
+		<%= link_to contacto.nombre, edit_contacto_path(contacto)%> <br/>
+		<% end %>
+			
+
+	</td>
+	<td><%= link_to image_tag('edit.png',:width=>"45"), edit_cliente_path(@cliente) %></td>
+	
+</tr>
+</table> 
+<% else %>
+<table>
+<tr>
+<th colspan="5" id="titu">Cliente</th>
+</tr>
+<tr>
+	<td><%=h @cliente.nombre %></td>
+</tr>
+</table> 
+<br />
+<% end %>
+
+<% @inventarios=@cliente.inventarios %>
+<% metros=@inventarios.select {|n| n.metros_cuadrados!="" and n.metros_cuadrados.to_i!=0}.size%>
+<%= button_to 'Agregar Registro', :controller=>"inventarios",:action=>"por_cliente",:id=>@cliente.id %>
+<!-- <%= render :partial=>"inventarios/index" %> -->
+<br />
+<center>
+<table border="1" style="border: solid;" cellspacing="0">
+<tr>
+<th>Poliza</th>
+<th>Fecha</th>
+<th>Docs.</th>
+<th>Unidades</th>
+<th>Tarimas</th>
+<% if metros>0 %>
+   <th>MT2</th>
+<% end %>
+</tr>
+
+<% guia_inventarios=@cliente.documentos_actuales %>
+<% guia_inventarios.each do |poliza, inventarios|  %>
+<tr>
+<td><%= link_to poliza,:controller=>"inventarios", :action=>"buscar_por_poliza", :id=>poliza %></td>
+<td><%= inventarios.first.ingreso %></td>
+<td><%= inventarios.size %></td>
+<td align="right"><%= inventarios.collect(&:saldo_unidades).sum %> / <%= inventarios.collect(&:unidades).sum %></td>
+<td align="right"><%= inventarios.collect(&:saldo_tarimas).sum %> / <%= inventarios.collect(&:tarimas).sum %></td>
+<% if metros>0 %>
+	<td align="right"><%= inventarios.collect(&:saldo_metros_cuadrados).sum rescue " "%> / <%= inventarios.collect(&:metros_cuadrados).sum rescue " " %></td>
+<% end %>
+
+</tr>
+
+<% end %>
+</table>
+</center>
+
+<%= link_to "Agregar poliza nueva", :controller=>"inventarios", :action=>"por_cliente",:id=>@cliente.id %>
+

@@ -1,0 +1,29 @@
+<div id="fondrepo">
+<br />
+<br />
+<br />
+<center>
+<table>
+<tr><td align="center" colspan="2"><h3>Inventario por p&oacute;liza (c02)</h3></td></tr>
+<% form_tag :action=>'m02' do %>
+<tr><td>Cliente </td>
+	<td>Cliente <%= session[:usuario].cliente.nombre if session[:usuario].cliente_id.to_i>0 %>
+	<%= collection_select(:cliente, :id, Cliente.nombres_ordenados,:id, :nombre) if session[:usuario].cliente_id.to_i==0 %></td>
+</tr>
+
+<tr><td>Póliza</td>
+	<td><%= text_field :forma, :poliza, :size=>8 %></td>
+  </tr>
+  <tr><td>
+  Bodega</td><td> <%= select :bodega, :id, Inventario.bodega_hash, {:include_blank => 'Todas'} %>
+  <%= image_tag('print.png') %> <%= radio_button :formato,:dato,0,:checked=>true%>
+  <%= image_tag('excel.png') %> <%= radio_button :formato,:dato,1%><%= submit_tag "->" %></td></tr>
+  
+<% end %>
+
+</table>
+</td>
+</tr>
+</table>
+</center>
+</div>

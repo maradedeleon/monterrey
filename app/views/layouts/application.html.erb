@@ -1,0 +1,125 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="/stylesheets/style.css" rel="stylesheet" type="text/css" media="screen"/>
+<link href="/stylesheets/styleprint.css" rel="stylesheet" type="text/css" media="print" />
+<title>Monterrey</title>
+<%= javascript_include_tag :defaults %>
+</head>
+
+<body  bgcolor="#062553">
+
+<div id="pagina">
+  <%= render :partial=>"layouts/menucliente" if session[:usuario].permiso==4 rescue nil%>
+  <%= render :partial=>"layouts/menuadmin" if session[:usuario].permiso==0 rescue nil%>
+  <%= render :partial=>"layouts/menucreacion" if session[:usuario].permiso==1 rescue nil%>
+  <%= render :partial=>"layouts/menucliente" if session[:usuario].permiso==2 rescue nil%>
+  <%= render :partial=>"layouts/menusupervisor" if session[:usuario].permiso==3 rescue nil%>
+  <%= render :partial=>"layouts/menusupervisorep" if session[:usuario].permiso==5 rescue nil%>
+  <%= render :partial=>"layouts/menugerenteyrep" if session[:usuario].permiso==6 rescue nil%>
+
+ 
+    <div id="contenido">
+	<div id="aplicacion">
+		<div align="center">
+		<br> 
+
+			<%= yield %>
+   
+		</div>
+	</div>
+    </div>
+   
+</div>
+<div>
+<hr>
+<table>
+<tr>
+<td>
+<a href="http://yottabi.com"><img src="/images/logoboton2.png" /></a></td><td><font size=1>14082012, V.2.1 -- 2014</font>
+</td>
+</tr>
+</table>
+
+</div>
+<script>
+
+
+function abrir(numero){
+	
+	if (numero==1){
+			if (document.getElementById('men1').style.display=='none') {
+			
+			document.getElementById('men1').style.display='block';
+		   document.getElementById('men2').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('men5').style.display='none';;
+			
+			
+		}else	{document.getElementById('men1').style.display='none';
+		
+		}
+	}
+	
+	if (numero==2){
+		if (document.getElementById('men2').style.display=='none') {
+			document.getElementById('men2').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('men5').style.display='none';
+			
+		}else	{document.getElementById('men2').style.display='none';
+			
+		}
+	}
+	
+	if (numero==3){
+		if (document.getElementById('men3').style.display=='none') {
+		
+			document.getElementById('men3').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men2').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('men5').style.display='none';
+		}else	{document.getElementById('men3').style.display='none';
+			
+		}
+	}
+	
+	if (numero==4){
+		if (document.getElementById('men4').style.display=='none') {
+			
+			document.getElementById('men4').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men2').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men5').style.display='none';
+		}else	{document.getElementById('men4').style.display='none';
+		
+		}
+	}
+	
+	if (numero==5){
+		if (document.getElementById('men5').style.display=='none') {
+			document.getElementById('men5').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men2').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men4').style.display='none';
+		
+		}else	{document.getElementById('men5').style.display='none';
+			
+		}
+	}
+	
+	
+	
+}
+
+
+</script>
+</body>
+</html>

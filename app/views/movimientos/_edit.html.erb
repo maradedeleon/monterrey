@@ -1,0 +1,44 @@
+<table>
+<tr>
+<td>
+<table width="100%">
+<tr>
+<td><h1>Salidas</h1></td>
+<td align="right">
+<table border>
+	<tr><td>Poliza: </td><td><b><%= @movimiento.inventario.poliza%></b></td></tr>
+	<tr><td>Descripción: </td><td><b><%= @movimiento.inventario.descripcion%></b></td></tr>
+	<tr><td>Orden ML: </td><td><b><%= @movimiento.inventario.orden_ml%></h2></b></td></tr>
+</table>
+</tr>
+</table>
+
+
+<%= f.hidden_field :inventario_id%>
+</td>
+</tr>
+<tr>
+<td>
+<table>
+<tr>
+	<th><%= f.label :fecha %></th>
+	<th><%= f.label :unidades%></th>
+	<th><%= f.label :tarimas %></th>
+	<th><%= f.label :documento %></th>
+	<th><%= f.label :poliza_salida %></th>
+	<th><%= f.label :peso_total %></th>
+	<th><%= f.label :valor_cif %></th>
+</tr>
+<tr>    
+	<td><%= f.date_select :fecha %></td>
+	<td><%= f.text_field :unidades, :size=>6  %></td>
+	<td><%= f.text_field :tarimas, :size=>6  %></td>
+	<td><%= f.text_field :documento, :size=>15  %></td>
+   <td><%= f.text_field :poliza_salida, :size=>15  %></td>
+   <td><%= f.text_field :peso_total, :size=>15  %></td>
+     <td><%= f.text_field :valor_cif, :size=>15  %></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>

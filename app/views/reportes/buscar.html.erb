@@ -1,0 +1,18 @@
+<% form_tag :action=>'busca_doco' do %>
+<div id="fondrepo">
+<br />
+<br />
+<br /><br />
+
+<center>
+<table>
+
+<tr><td align="center"><h3>Busqueda General</h3><br/>
+Documento: <%= text_field :forma, :busca, :size=>16 %>
+<%= submit_tag "->" %>
+</td></tr>
+</table>
+</center>
+</div>
+
+<% end %>

@@ -1,0 +1,62 @@
+<% if @detalles %>
+<h1>Listando detalles</h1>
+
+<table>
+  <tr>
+    <th>Inventario</th>
+    <th>Poliza</th>
+    <th>Orden ml</th>
+    <th>Unidades</th>
+    <th>Tarimas</th>
+    <th>Peso unitario</th>
+    <th>Peso total</th>
+    <th>Observ</th>
+    <th>Fecha</th>
+    <th>Piloto</th>
+    <th>Placas vehiculo</th>
+    <th>Placas tc</th>
+    <th>Tipo transporte</th>
+    <th>Transaccion</th>
+    <th>Cuadrilla</th>
+    <th>Contenedor</th>
+    <th>Cant contenedores</th>
+    <th>Precio unitario</th>
+    <th>Valor cif</th>
+    <th>Status</th>
+    <th>Marchamo sat</th>
+  </tr>
+
+<% @detalles.each do |detalle| %>
+  <tr>
+    <td><%=h detalle.inventario_id %></td>
+    <td><%=h detalle.poliza %></td>
+    <td><%=h detalle.orden_ml %></td>
+    <td><%=h detalle.unidades %></td>
+    <td><%=h detalle.tarimas %></td>
+    <td><%=h detalle.peso_unitario %></td>
+    <td><%=h detalle.peso_total %></td>
+    <td><%=h detalle.observ %></td>
+    <td><%=h detalle.fecha %></td>
+    <td><%=h detalle.piloto %></td>
+    <td><%=h detalle.placas_vehiculo %></td>
+    <td><%=h detalle.placas_tc %></td>
+    <td><%=h detalle.tipo_transporte %></td>
+    <td><%=h detalle.transaccion %></td>
+    <td><%=h detalle.cuadrilla %></td>
+    <td><%=h detalle.contenedor %></td>
+    <td><%=h detalle.cant_contenedores %></td>
+    <td><%=h detalle.precio_unitario %></td>
+    <td><%=h detalle.valor_cif %></td>
+    <td><%=h detalle.status %></td>
+    <td><%=h detalle.marchamo_sat %></td>
+    <td><%= link_to 'Show', detalle %></td>
+    <td><%= link_to 'Edit', edit_detalle_path(detalle) %></td>
+    <td><%= link_to 'Destroy', detalle, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New detalle', new_detalle_path %>
+<% end %>

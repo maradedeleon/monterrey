@@ -1,0 +1,18 @@
+<!--<div id="cuadro" align="center">-->
+<br>
+<br>
+<br><br>
+<br>
+<table>
+<tr><td align="center"><h5>Bitácora (RLOG)</h5><br/>
+<% form_tag :action=>'rlog' do %>
+  Del <%= select_date Date.current,:prefix=>"fecha_ini" %><br/>
+  Al <%= select_date Date.current,:prefix=>"fecha_fin" %><br/>
+   Usuario <%= collection_select(:user,:id, Usuario.all,:id,:usu,{:include_blank=>'TODOS'}) %><br/>
+    <br/>
+   <%= submit_tag "->" %>
+<% end %></td></tr>
+
+</table>
+
+</div>

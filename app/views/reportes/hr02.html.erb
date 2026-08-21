@@ -1,0 +1,320 @@
+<% es = 1%>
+<center>
+<table>
+<tr><td></td>
+<td align="Center">
+
+ <h1>Kardex Histórico por Póliza al <%=fesp @fecha_%></h1>
+  <h1>Monterrey Logistics de Guatemala, S.A.</h1>
+  <% if @cliente_id!="" %>
+	<h2>CLIENTE: <%= @inventarios.first.cliente.nombre rescue nil %></h2>
+  <% end %>
+ 
+  <% if @bodega_id!="" %>
+	<h2>BODEGA: <%= @inventarios.first.bodega_texto rescue nil %></h2>
+  <% end %>
+<% a=0 %>
+  </td>
+</tr>
+<tr><td colspan="2">
+ <table id="tabrepo">
+  <tr>
+    <td> </td>
+<% if @cliente_id=="" %>
+	<th>Cliente</th>
+<% end %>
+
+<% if @bodega_id=="" %>
+	<th>Bodega</th>
+<% end %>
+
+   <th>Descripción</th>
+   <th>Fecha de Ingreso</th>
+	<th>Documento de Ingreso</th>
+	<th colspan="3">Unidades</th>
+	<th colspan="3">Tarimas</th>
+	<th>Lote</th>
+	<th>Peso Total</th>
+    <th>CIF</th>
+<% if @metros>0 %>
+        <th colspan="3">MT2</th>
+<% end %>
+	<th>Observaciones</th>
+<% if @codigo>0 %>
+        <th>Codigo Producto</th>
+<% end %>
+
+<% if @pedido>0 %>
+        <th>No. Pedido</th>
+<% end %>
+
+<% if @factura>0 %>
+        <th>Factura</th>
+<% end %>
+
+
+<% if @orden>0 %>
+        <th>Orden de Compra</th>
+<% end %>
+<% if @serie>0 %>
+        <th>No. Serie</th>
+<% end %>
+
+<% if @espesor>0 %>
+        <th>Espesor</th>
+<% end %>
+
+        <th>Status</th>
+<% if @dureza>0 %>
+        <th>Dureza</th>
+<% end %>
+<% if @modelo>0 %>
+        <th>Modelo</th>
+<% end %>
+<% if @metros>0 %>
+        <th colspan="3">MT2</th>
+<% end %>
+<% if @calibre>0 %>
+        <th>Calibre</th>
+<% end %>
+
+
+  </tr>
+  <% total=0 %>
+  <% total_unidades=0 %>
+  <% total_tarimas=0 %>
+  <% total_metros_cuadrados=0 %>
+  <% total_cif=0 %>
+
+  <% totalt=0 %>
+  <% total_unidadest=0 %>
+  <% total_tarimast=0 %>
+  <% total_metros_cuadradost=0 %>
+  <% total_cift=0 %>
+
+ <% poliza_inventario = @inventarios.group_by{|i| i.poliza}%>
+ <% poliza_inventario.each do |poliza, inventarios| %>
+ 
+<% subtotal=0 %>
+<% subtotal_unidades=0 %>
+<% subtotal_tarimas=0 %>
+<% subtotal_metros_cuadrados=0 %>
+
+
+<% subtotalt=0 %>
+<% subtotal_unidadest=0 %>
+<% subtotal_tarimast=0 %>
+<% subtotal_metros_cuadradost=0 %>
+<% subtotal_cift=0 %>
+  <% total_cif=0 %>
+<% estilo="style='background-color: #091D3B'"%>
+
+  <% mal="class='me'" %>
+  <% imprimir=1 %>
+  <% for inventario in inventarios %>
+  <% es=es*-1 %>
+  <% detalles=inventario.detalles.select {|x| x.fecha>=@fecha_} %>
+<% detalles1=inventario.detalles.select {|x| x.fecha<@fecha_} %>
+<% ajustes=inventario.ajustes.select {|x| x.fecha>=@fecha_} %>
+<% ajustes1=inventario.ajustes.select {|x| x.fecha<@fecha_} %>
+<% total_1=(inventario.peso_total-inventario.detalles.collect(&:peso_total).sum) rescue 0%>
+<% saldo_unidades=inventario.saldo_unidades %>
+<% saldo_tarimas=inventario.saldo_tarimas %>
+<% saldo_metros_cuadrados=inventario.saldo_metros_cuadrados.to_i %>
+<% saldo_peso=total_1 %>
+
+
+<!-- For para los detalles  -->
+   <% for detalle in detalles %>
+      <% saldo_unidades+=detalle.unidades %>
+      <% saldo_tarimas+=detalle.tarimas %>
+      <% saldo_metros_cuadrados+=detalle.metros_cuadrados.to_i %>
+      <% saldo_peso+=detalle.peso_total.to_i %>
+   <% end %>
+<!-- Fin del for de los detalles-->
+  
+<!-- For para los ajustes  -->
+   <% for ajuste in ajustes %>
+      <% saldo_tarimas+=ajuste.tarimas %>
+   <% end %>
+<!-- Fin del for de los ajustes-->
+   
+<% if saldo_unidades>0 or saldo_tarimas>0  %> 
+	<% if imprimir==1 %>
+
+		<tr>
+	<td colspan="<%= @columnas+1 %>" ></td>
+	<th align="right"><%= poliza%></th>
+</tr>
+	<% else %>
+		<% imprimir=0 %>
+ 	
+	<% end %> 
+<tr <%= mal if (inventario.status==2 or @unico=="si" or inventario.bodega==0) %> <%= estilo if es!=1 %>>
+	<td><%= a=a+1 %></td>
+	
+<% if @cliente_id=="" %>
+	<td><%= inventario.cliente.nombre rescue " "%></td>
+<% end %>
+
+<% if @bodega_id=="" %>
+    <td><%= inventario.bodega_texto rescue " "%></td>
+<% end %>
+
+	<td><%= inventario.descripcion rescue " "%></td>
+ 		<td align="center"><%= fesp inventario.ingreso  rescue " "%></td>
+	<td><%= inventario.documentor rescue " "%></td>
+	<td align="right"><%= saldo_unidades %></td><td>/</td><td  align="right"><%= inventario.unidades rescue " "%></td>
+	<td align="right"><%= saldo_tarimas %></td><td align="right">/</td><td align="right"><%= inventario.tarimas rescue " "%></td>
+	<td><%= inventario.lotes rescue " "%></td>
+	<td align="right"><%= saldo_peso %>/<%= inventario.peso_total rescue " "%></td>
+        <td align="right"><%= inventario.valor_cif rescue " "%></td>
+        <% if @metros>0 %>
+       <td align="right"><%= saldo_metros_cuadrados rescue " "%></td><td>/</td><td><%= inventario.metros_cuadrados rescue " "%></td>
+<% end %>
+<% subtotal+=saldo_peso.to_f %>
+<% subtotal_unidades+=saldo_unidades.to_f %>
+<% subtotal_tarimas+=saldo_tarimas.to_f %>
+<% subtotal_metros_cuadrados+=saldo_metros_cuadrados.to_f %>
+
+
+<% subtotalt +=inventario.peso_total.to_f %>
+<% subtotal_unidadest += inventario.unidades.to_f %>
+<% subtotal_tarimast += inventario.tarimas.to_f %>
+<% subtotal_metros_cuadradost +=inventario.metros_cuadrados.to_f %>
+
+
+<% total += saldo_peso.to_f %>
+<% total_unidades+=saldo_unidades.to_f %>
+<% total_tarimas+=saldo_tarimas.to_f %>
+<% total_metros_cuadrados+=saldo_metros_cuadrados.to_f %>
+<% total_cift +=(inventario.valor_cif.to_f rescue 0) %>
+
+<% totalt += inventario.peso_total.to_f %>
+<% total_unidadest += inventario.unidades.to_f %>
+<% total_tarimast += inventario.tarimas.to_f %>
+<% total_metros_cuadradost += inventario.metros_cuadrados.to_f %>
+<% total_cif+=(inventario.valor_cif.to_f rescue 0) %>
+
+	<td><div title='<%= inventario.observ rescue ""%><%= " - "+inventario.observgen rescue "" %>'><%= inventario.observ[0..30] rescue " "%><%= "<br>"+inventario.observgen[0..30] rescue " "%></div></td>
+
+<% if @codigo>0 %>
+       <td><%= inventario.codigo_producto rescue " "%></td>
+<% end %>
+
+<% if @pedido>0 %>
+       <td><%= inventario.no_pedido rescue " "%></td>
+<% end %>
+
+<% if @factura>0 %>
+       <td><%= inventario.factura rescue " "%></td>
+<% end %>
+
+<% if @orden>0 %>
+       <td><%= inventario.orden_compra rescue " "%></td>
+<% end %>
+
+
+<% if @serie>0 %>
+       <td><%= inventario.no_serie rescue " "%></td>
+<% end %>
+<% if @espesor>0 %>
+       <td><%= inventario.espesor rescue " "%></td>
+<% end %>
+       <td><%= inventario.status_texto rescue " "%></td>
+<% if @dureza>0 %>
+       <td><%= inventario.dureza rescue " "%></td>
+<% end %>
+<% if @modelo>0 %>
+       <td><%= inventario.no_modelo rescue " "%></td>
+<% end %>
+<% if @metros>0 %>
+       <td><%= inventario.saldo_metros_cuadrados rescue " "%></td><td align="right">/</td><td align="right"><%= inventario.metros_cuadrados rescue " "%></td>
+<% end %>
+<% if @calibre>0 %>
+       <td><%= inventario.calibre rescue " "%></td>
+<% end %>
+
+</tr>
+
+   <% for detalle in detalles1 %>
+      <tr id="fila">
+         <td colspan="<%= @columnas %>" align="right"><b>Salidas</b></td>
+			<td align="center"><b><%= fesp detalle.fecha  rescue " "%></b></td>
+			<td><b><%= detalle.documentor rescue " "%></b></td>
+			<td align="right" colspan="3"><b><%= detalle.unidades rescue " "%></b></td>
+			<td align="right" colspan="3"><b><%= detalle.tarimas rescue " "%></b></td>
+			<td><b><%= detalle.inventario.poliza rescue " "%></b></td>
+			<td align="right"><b><%= detalle.peso_total rescue " "%></b></td>
+			<td align="right" colspan="3"><b><%= detalle.metros_cuadrados  rescue " "%></b></td>
+			<td colspan="3"><b><%= detalle.observ rescue " "%></b></td>
+		</tr>
+   <% end %>
+   
+   <% for ajuste in ajustes1 %>
+   <tr <%= 'id="fila_ajuste_mas"' if ajuste.tarimas>0 %> <%= 'id="fila_ajuste_menos"' if ajuste.tarimas<0 %>>
+			<td colspan="<%= @columnas %>" align="right"><b>Ajuste Tarimas</b></td>
+			<td align="center"><b><%= fesp ajuste.fecha  rescue " "%></b></td>
+			<td><b></td>
+			<td align="right"><b></b></td>
+			<td align="right"><b><%= '+' if ajuste.tarimas>0 %><%= ajuste.tarimas rescue " "%></b></td>
+			<td><b></b></td>
+			<td align="right"><b></b></td>
+			<td align="right"><b></b></td>
+			<td><b></b></td>
+		</tr>
+   <% end %>
+   
+
+<% end %>   
+<% end %>  <!-- fin del for -->
+
+	
+<% if subtotal_unidades>0 or subtotal_tarimas>0  %> 
+	<tr class="totales">
+	<td colspan="<%= @columnas %>"></td>
+	<td></td>
+	<td align="right"  color="white">Totales ...........</th>
+
+	<td align="right" color="white"><%= subtotal_unidades %></td><td align="right" color="white">/</td><td align="right" color="white"><%= subtotal_unidadest rescue nil%></td>
+	<td align="right" ><b><%= subtotal_tarimas %></td><td align="right" color="white">/</td><td align="right" color="white">
+<%= subtotal_tarimast %>
+</b></td>
+	<td></td>
+	<td align="right"><%= subtotal %>/<%= subtotalt rescue 0.0%></td>
+	<td align="right"><%= total_cif rescue nil%></td>
+ <% if @metros>0 %>
+ 	<td align="right"><%= subtotal_metros_cuadrados %></td><td align="right">/</td><td align="right"><%= subtotal_metros_cuadradost %></td>
+   <% end %>
+
+
+	     </tr>  
+<tr>
+	<td>&nbsp;</td>
+
+</tr> 
+<% end %>  
+  <% end %>  <!-- fin del each -->
+
+ 	<tr>
+	<td colspan="<%= @columnas %>"></td>
+	<th align="right">Totales Generales</th>
+	<td></td>
+	<th><%= total_unidades rescue nil%></th><th>/</th><th><%= total_unidadest rescue nil%></td>
+	<th><%= total_tarimas rescue nil%></th><th>/</th><th><%= total_tarimast rescue nil%></td>
+	<td></td>
+	<th align="right"><%= total rescue nil%>/<%= totalt rescue nil%></th>
+ 	<th align="right"><%= total_cift rescue nil%></th>
+  <% if @metros>0 %>
+ 	<th align="right"><%= total_metros_cuadrados rescue nil%></th><th align="right">/</th><th align="right"><%= total_metros_cuadradost rescue nil%></th>
+   <% end %>
+	     </tr>     
+  </table> 
+</td></tr>
+
+
+
+  
+  </table>
+  </center>
+  

@@ -1,0 +1,32 @@
+<h1>Listing movimientos</h1>
+
+<table>
+  <tr>
+    <th>Fecha</th>
+    <th>Inventario</th>
+    <th>Unidades</th>
+    <th>Saldo unidades</th>
+    <th>Tarimas</th>
+    <th>Saldo tarimas</th>
+    <th>Documento</th>
+  </tr>
+
+<% @movimientos.each do |movimiento| %>
+  <tr>
+    <td><%=h movimiento.fecha %></td>
+    <td><%=h movimiento.inventario_id %></td>
+    <td><%=h movimiento.unidades %></td>
+    <td><%=h movimiento.saldo_unidades %></td>
+    <td><%=h movimiento.tarimas %></td>
+    <td><%=h movimiento.saldo_tarimas %></td>
+    <td><%=h movimiento.documento %></td>
+    <td><%= link_to 'Show', movimiento %></td>
+    <td><%= link_to 'Edit', edit_movimiento_path(movimiento) %></td>
+    <td><%= link_to 'Destroy', movimiento, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New movimiento', new_movimiento_path %>

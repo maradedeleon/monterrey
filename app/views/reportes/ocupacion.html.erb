@@ -1,0 +1,59 @@
+<div id="fondrepo">
+  <br />
+  <br />
+  <h2>Reporte de Ocupación Semanal</h2>
+
+  <form action="/reportes/ocupacion" method="get">
+    <table>
+      <tr>
+        <td><b>Cliente</b></td>
+        <td>
+          <% if @cliente_default.present? %>
+            <select name="cliente_id">
+              <% @clientes.each do |c| %>
+                <option value="<%= c.id %>" selected="selected"><%= c.nombre %></option>
+              <% end %>
+            </select>
+          <% else %>
+            <select name="cliente_id">
+              <option value="">Todos</option>
+              <% @clientes.each do |c| %>
+                <option value="<%= c.id %>"><%= c.nombre %></option>
+              <% end %>
+            </select>
+          <% end %>
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>Bodega</b></td>
+        <td><%= select_tag :bodega_id, options_for_select([["Todas", ""]] + Inventario.bodega_hash.to_a.reject { |b| b.first == "Todas" }.map { |b| [b.first, b.last] }) %></td>
+      </tr>
+
+      <tr>
+        <td><b>Desde</b></td>
+        <td>
+          Semana <%= select_tag :semana_desde, options_for_select((1..53).map { |n| [n, n] }, @semana_desde_default) %>
+          Año <%= select_tag :anio_desde, options_for_select(@anios, @anio_desde_default) %>
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>Hasta</b></td>
+        <td>
+          Semana <%= select_tag :semana_hasta, options_for_select((1..53).map { |n| [n, n] }, @semana_hasta_default) %>
+          Año <%= select_tag :anio_hasta, options_for_select(@anios, @anio_hasta_default) %>
+        </td>
+      </tr>
+
+      <tr>
+        <td></td>
+        <td style="padding-top:10px;">
+          <button type="submit" name="format" value="csv">Descargar CSV</button>
+          &nbsp;
+          <button type="submit" name="format" value="xls">Descargar XLS</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>

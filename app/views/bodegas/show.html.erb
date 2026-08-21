@@ -1,0 +1,13 @@
+<p>
+  <b>Nombre:</b>
+  <%=h @bodega.nombre %>
+</p>
+
+<p>
+  <b>Descripcion:</b>
+  <%=h @bodega.descripcion %>
+</p>
+
+
+<%= link_to 'Edit', edit_bodega_path(@bodega) %> |
+<%= link_to 'Back', bodegas_path %>

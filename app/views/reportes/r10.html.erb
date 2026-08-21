@@ -1,0 +1,85 @@
+
+<center>
+<table>
+<tr><td><img src="/images/logocc.jpg"></td>
+<td align="Center">
+
+  <h1>Kardex por Producto</h1>
+  <h1>Monterrey Logistics de Guatemala, S.A.</h1>
+  <% if @cliente_id!="" %>
+	<h2>CLIENTE: <%= @movimientos.first.inventario.cliente.nombre rescue nil %></h2>
+  <% end %>
+  <% if @descripcion!="" %>
+	<h2>PRODUCTO: <%= @movimientos.first.inventario.descripcion rescue nil %></h2>
+  <% end %>
+  
+  <% if @bodega_id!="" %>
+	<h2>BODEGA: <%= @movimientos.first.inventario.bodega_texto rescue nil %></h2>
+  <% end %>
+<% a=0 %>
+  </td>
+</tr>
+<tr><td> </td><td align="Center">
+
+  <h2>Del <%= fespl @fecha_ini %> Al <%= fespl @fecha_fin %></h2>
+</td></tr>
+<tr><td colspan="2">
+ <table id="tabrepo">
+  <tr>
+    <td> </td>
+<% if @cliente_id=="" %>
+	<th>Cliente</th>
+<% end %>
+
+<% if @bodega_id=="" %>
+	<th>Bodega</th>
+<% end %>
+
+<% if @descripcion=="" %>	
+    <th>Descripción</th>
+<% end %>
+   	<th>Fecha de Salida</th>
+	<th>Documento de Ingreso</th>
+	<th>Documento de Salida</th>
+	<th>Unidades</th>
+	<th>Tarimas</th>
+	<th>Lote</th>
+	<th>Peso Total</th>
+	<th>Observaciones</th>
+  </tr>
+  
+  <% for movimiento in @movimientos %>
+    <tr>
+	<td><%= a=a+1 %></td>
+	
+<% if @cliente_id=="" %>
+	<td><%= movimiento.inventario.cliente.nombre rescue " "%></td>
+<% end %>
+
+<% if @bodega_id=="" %>
+    <td><%= movimiento.inventario.bodega_texto rescue " "%></td>
+<% end %>
+
+<% if @descripcion=="" %>
+    <td><%= movimiento.inventario.descripcion rescue " "%></td>
+<% end %>
+
+   	<td align="center"><%= fesp movimiento.fecha  rescue " "%></td>
+	<td><%= movimiento.inventario.documentor rescue " "%></td>
+	<td><%= movimiento.documentor rescue " "%></td>
+	<td><%= movimiento.unidades rescue " "%></td>
+	<td><%= movimiento.tarimas rescue " "%></td>
+	<td><%= movimiento.inventario.lote rescue " "%></td>
+	<td><%= movimiento.peso_total rescue " "%></td>
+    <td><%= movimiento.inventario.observ rescue " "%></td>
+    </tr>
+  <% end %>
+
+  </table> 
+</td></tr>
+
+
+
+  
+  </table>
+  </center>

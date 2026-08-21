@@ -1,0 +1,50 @@
+
+
+<table border="1" width="95%" style="font-size: 12px">
+ <tr align="center"><th colspan="3" id="titu">P&oacute;liza</th><th colspan="11" id="titu">Producto</th></tr>
+ <tr align="center">
+       <th>Fecha</th>
+  	<th>ML/lPóliza</th>
+	<th>Producto</th>
+	<th>Presentaci&oacute;n</th>
+	<th>Unidades</th>
+        <th>Tarimas</th>
+	<th>Peso Unitario</th>
+        <th>C&oacute;digo de Producto</th>
+	<th>Valor CIF</th>
+	<th>Lote</th>
+	<th>Vencimiento</th>
+ 	<th>Peso Total</th>
+	<th></th>
+  </tr>
+ <% @cliente.inventarios.each do |inventario| %>   	
+	
+ 	<tr align="center"> 
+		<td><%= fesp inventario.ingreso rescue "" %></td>
+	  	<td>
+	  	
+                <%=link_to inventario.poliza.to_s.strip+"/"+inventario.orden_ml.to_s.strip ,edit_inventario_path(inventario) %>
+	  	
+	  	</td>
+	  	<td><%=h inventario.descripcion %></td>
+	  	<td><%=h inventario.presentacion %></td>
+	  	<td><%=h inventario.saldo_unidades %></td>
+	  	<td><%=h inventario.saldo_tarimas %></td>
+	  	<td><%=h inventario.peso_unitario %></td>
+	  	<td><%=h inventario.codigo_producto %></td>
+	  	<td><%=h inventario.valor_cif %></td>
+		<td><%=h inventario.lotes %></td>
+	  	<td><%=fesp inventario.fecha_vencimiento %></td>
+     	        <td><%=h inventario.peso_total rescue nil%></td>
+		<td><%= link_to image_tag("x.png"), inventario, :confirm => '¿Está seguro de eliminarlo?', :method => :delete  %></td>
+	</tr>
+ <% end %>
+<tr>
+	<th align="left"> Totales ... </th>
+        <th colspan=4 align="left"> <%= @cliente.inventarios.size rescue nil %> líneas</th>
+	<th> <%= @cliente.inventarios.collect(&:saldo_unidades).sum rescue nil %></th>
+	<th> <%= @cliente.inventarios.collect(&:saldo_tarimas).sum rescue nil %></th>
+</tr>
+</table>
+
+

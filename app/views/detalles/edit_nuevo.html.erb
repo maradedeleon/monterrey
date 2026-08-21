@@ -1,0 +1,207 @@
+<h1>Orden de Salida</h1>
+<center>
+<% form_for(@detalle,:method=>"post") do |f| %>
+ <%= f.error_messages %>
+<% flash[:viene]="orden"%>
+<br>
+<br>
+
+<table  bgcolor="#26306d">
+
+<tr>
+
+	<th colspan="5">Orden de Salida</th> 
+	<td width="35"></td>
+	<th colspan="2">Datos del Transportista</th>
+
+</tr>
+
+<tr>
+	<th align="left">No.</th>
+	<td colspan="4"><%= f.text_field :orden_ml, :size=>10 %></td>
+	
+	<td></td>
+	
+	<th align="left">Nombre del Piloto</th>
+	<td><%= f.text_field :piloto, :size=>25 %></td>
+</tr>
+
+<tr>
+	<th align="left">Bodega</th>
+    <td colspan="4"><%= bodega_nombre @bodega_orden.to_i rescue "Error"%>
+		<%# @detalle.inventario.bodega_texto rescue "" %></td>
+    
+    <td></td>
+    
+    <th align="left">Tipo de Transporte</th>
+    <td><%= f.select :tipo_transporte, @detalle.tipo_transporte_hash %></td>
+</tr>
+<tr>
+	<th align="left">Fecha</th>
+    <td colspan="4"><b><%= fespl Date.current rescue nil%></b></td>
+    
+    <td></td>
+    
+    <td colspan="2">
+
+      <table width="100%">
+         <tr>
+            <th width="50%">Placas</th>            <th>Placas TC</th>
+         </tr>
+         
+      </table>
+
+    </td>	
+</tr>
+<tr>
+   <th align="left">Cliente</th>
+   <td colspan="4"><%= @cliente_orden.nombre rescue ""%><%= @detalle.inventario.cliente.nombre rescue "" %></td>
+    
+    <td></td>
+    
+   <td colspan="2">
+
+      <table width="100%">
+         
+         <tr align="center"	>
+     	         <td width="50%"><%= f.text_field :placas_vehiculo, :size=>9 %></td>   <td><%= f.text_field :placas_tc, :size=>9 %></td>
+         </tr>
+      </table>
+
+    </td>	
+   
+</tr>  	
+<tr>
+   <th align="left">División</th>
+   <td><%= @detalle.inventario.division rescue "" %></td>
+   <th>Marchamo Sat</th>
+   <td><%= f.text_field :marchamo_sat, :size=>11 %></td>
+   <th>Cuadrilla <%= f.check_box :cuadrilla %></th>
+       
+    <td></td>
+    
+   <td colspan="2">
+
+      <table width="100%">
+         <tr align="center">
+            <th width="50%">Cantidad de Contenedores</th>           <th>Contenedor</th>
+         </tr>  		
+      </table>
+
+    </td>	
+</tr>
+
+<tr>
+  <th>Póliza</th>
+   <td colspan="4"> <%= collection_select :inventario, :poliza,
+                                   @cliente_orden.documentos_actualb(@bodega_orden),
+                                  :poliza,
+                                  :poliza,
+                                  {:prompt => "Seleccione Póliza"},
+                                  {:onChange => remote_function(:url => {:action => "mostrar_productos"},
+                                             :with => "'poliza=' + this.value+'&cliente='+document.getElementById('cliente_id').value+'&bodega='+document.getElementById('bodega_id').value")} rescue nil if @impreso==0 %></td>
+       
+    <td></td>
+    
+    <td colspan="2">
+      <table width="100%">
+         <tr align="center">
+  	         <td width="50%"><%= f.text_field :cant_contenedores, :size=>9	 %></td><td><%= f.text_field :contenedor, :size=>12 %></td>
+         </tr>  		
+      </table>
+
+    </td>	
+</tr>
+  	<tr>
+     	<td colspan="8">
+  	    
+  	   </td>   
+  	</tr>
+</table>
+
+<div id="producto">
+</div>
+ <%= render :partial=>"orden" if @detalles%>
+<br>	<br>	
+<br>	
+<% if @impreso==0 %>
+<table>
+  	         <tr>
+  	            <th> No. P&oacute;liza</th>
+  	            <th>Producto</th>
+            	<th>Presentaci&oacute;n</th>
+            	<th colspan="2">Cantidad de Producto</th>
+            	<th colspan="2">Cantidad Tarimas</th>
+            	<th>Peso Unitario</th>
+            	<th>Peso Total</th>
+               <th>C&oacute;digo de Producto</th>
+               <th>Valor CIF</th>
+  	         </tr>
+  	         <tr>
+               <td align="center"><%= f.text_field :poliza, :size=>15 %></td> 
+               <td align="center"><div id="descripcion"><%= @detalle.inventario.descripcion rescue "" %></div></td>
+               <td align="center"><div id="presentacion"><%= @detalle.inventario.presentacion rescue "" %></div></td>
+               <td><%= f.text_field :unidades, :size=>7, :disabled=>true if @impreso==1 %>
+						 <%= f.text_field :unidades, :size=>7 if @impreso==0%>
+					</td><td><div id="unidades"></div></td>
+               <td><%= f.text_field :tarimas, :size=>7, :disabled=>true if @impreso==1 %>
+						<%= f.text_field :tarimas, :size=>7 if @impreso==0%>
+</td><td><div id="tarimas"></div></td>
+					<td align="center"><div id="peso_unitario"><%= text_field(:detalle,:peso_unitario, :size=>13, :value=>@detalle.inventario.peso_unitario,:onblur=>remote_function(:url => {:controller=>'detalles', :action => 'calculo_total2'}, :with => 'Form.Element.serialize(this)')) %></div></td>
+               <td><%= f.text_field :peso_total, :size=>13  %></td>
+               <td align="center"><div id="codigo"><%= @detalle.inventario.codigo_producto rescue "" %></div></td></td>
+               <td><%= f.text_field :valor_cif, :size=>13  %></td>
+  	         </tr>
+  	         <tr align="center">
+	            <th>Lote</th>
+            	<th>Fecha de Vencimiento</th>
+            	<th>Status</th>
+               <th>Espesor</th>
+               <th>Dureza</th>
+            	<th>No. Serie</th>
+            	<th>No. Modelo</th>
+            	<th>Metros Cuadrados</th>
+            </tr>
+            <tr align="center"> 
+               <td align="center"><div id="lotes"><%= @detalle.inventario.lotes rescue "" %></div></td>
+               <td align="center"><div id="vencimiento"><%=fesp @detalle.inventario.fecha_vencimiento rescue "" %></div></td>
+               <td align="center"><div id="status"><%= @detalle.inventario.status rescue "" %></div></td>
+               <td align="center"><div id="espesor"><%= @detalle.inventario.espesor rescue "" %></div></td>
+               <td align="center"><div id="dureza"><%= @detalle.inventario.dureza rescue "" %></div></td>
+               <td align="center"><div id="no_serie"><%= @detalle.inventario.no_serie rescue "" %></div></td>
+               <td align="center"><div id="no_modelo"><%= @detalle.inventario.no_modelo rescue "" %></div></td>
+               <td><%= f.text_field :metros_cuadrados, :size=>10 %></td>
+            </tr>
+             <tr><td>&nbsp;</td></tr> 
+            <tr align="center"> 
+               <th colspan="3">Observaciones</th>
+               <th>No. Pedido</th>
+               <th>Factura</th>
+               <th>Orden de Compra</th>
+               <th>Hora de Salida</th>
+               <th>Almacen</th>
+               <th>Ubicacion</th>
+            </tr>
+          
+            <tr align="center"> 
+               <td colspan="3"><%= f.text_area :observ, :cols=>60,:rows=>2 %></td>
+               <td align="center"><div id="no_pedido"><%= @detalle.inventario.no_pedido rescue "" %></div></td>
+					<td align="center"><div id="factura"><%= @detalle.inventario.factura rescue "" %></div></td>
+					<td align="center"><div id="orden_compra"><%= @detalle.inventario.orden_compra rescue "" %></div></td>
+					<td align="center"><div id="hora"><%=fhora @detalle.inventario.hora rescue "" %></div></td>
+					<td align="center"><div id="almacen_id"><%= @detalle.inventario.almacen.nombre rescue "" %></div></td>
+					<td align="center"><div id="posicion"><%= @detalle.inventario.posicion rescue "" %></div></td>
+            </tr>
+  	      </table>
+ <p>
+    <%= f.submit 'Modificar' %>
+ </p>
+<% end %>
+
+
+
+<%= link_to image_tag("back.png"),  :action=>"busca_ordend", :orden=>@orden if @detalles.size>0 %>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<%= link_to image_tag("new-document.png"), :action=>"nueva_ordend" if @detalles.size>0 %>
+
+
+<% end %>

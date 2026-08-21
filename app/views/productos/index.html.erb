@@ -1,0 +1,37 @@
+<h1>Productos</h1>
+
+<table>
+  <tr>
+    <th>Cliente</th>
+    <th>Código</th>
+    <th>Marca</th>
+    <th>Origen</th>
+    <th>Cluster</th>
+    <th>Segmento</th>
+    <th>Descripción</th>
+    <th>Edad de Vida</th>
+    <th>Factor</th>
+    <th>Unidad de Medida</th>
+    
+  </tr>
+
+<% @productos.each do |producto| %>
+  <tr>
+  <td><%=h producto.cliente.nombre rescue nil%></td>
+	<td><%= link_to producto.codigo, edit_producto_path(producto) rescue nil%></td>
+  <td><%=h producto.marca %></td>
+  <td><%=h producto.origen %></td>
+  <td><%=h producto.cluster %></td>
+  <td><%=h producto.segmento %></td>
+    <td><%=h producto.descripcion %></td>
+    <td><%=h producto.edad_vida %></td>
+    <td><%=h producto.factor %></td>
+    <td><%=h producto.unidad_medida %></td>
+    <td><%= link_to image_tag("x.png"), producto, :confirm => 'Está seguro de eliminarla?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'Agregar Producto', new_producto_path %>

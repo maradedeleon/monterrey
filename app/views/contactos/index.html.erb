@@ -1,0 +1,50 @@
+<h1>Cont&aacute;ctos</h1>
+
+<table style="font-size: 12px" id="conta" border="1">
+  <tr>
+    	<th>Cliente</th>
+    	<th>Cont&aacute;cto</th>
+    	<th>Puesto</th>
+    	<th>Email</th>
+        <th>Telefono</th>
+  </tr>
+<% conant=-1 %>
+<% factor=-1 %>
+<% distinto=1 %>
+<% for cliente in Cliente.all %> 
+<% cliente.contactos.sort { |a,b| a.cliente.nombre <=> b.cliente.nombre }.each do |contacto| %>
+
+	<% con=contacto.cliente.id %>
+
+	<% if conant==con %>
+			<% distinto=0 %>
+	<% else %>
+			<% distinto=1 %>
+			<% factor=factor*-1 %>
+	<% end %>
+
+	<% if factor==-1 %>
+			<% fondo="bgcolor='#062553'"; %>
+	<% else%>
+			<% fondo="bgcolor='#5a7291'"; %>
+	<% end %>
+
+	<% conant=con %>
+	  <tr <%=h fondo %>>
+  
+    	<td><%= link_to contacto.cliente.nombre, edit_cliente_path(contacto.cliente) if distinto==1 %></td>
+	    <td><%= link_to contacto.nombre, edit_contacto_path(contacto) %></td>
+	    <td><%=h contacto.puesto %></td>
+	    <td><%=h contacto.email %></td>
+	    <td><%=h contacto.telefono %></td>
+
+	    <td><%= link_to image_tag("x.png"), contacto, :confirm => 'Está seguro de eliminarlo?', :method => :delete %></td>
+	  </tr>
+<% end %>
+<% end %>
+</table>
+
+<br />
+
+<a href="/clientes">Regresar Clientes</a>
+

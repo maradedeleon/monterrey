@@ -1,0 +1,29 @@
+<div id="fondrepo">
+<br />
+<br />
+<br />
+
+
+
+<center>
+<table>
+
+<tr><td align="center"><h3>Reporte de Salidas (p04)</h3>
+<% form_tag :action=>'r04' do %>
+
+
+Cliente <%= session[:usuario].cliente.nombre if session[:usuario].cliente_id.to_i>0 %>
+	<%= collection_select(:cliente, :id, Cliente.nombres_ordenados,:id, :nombre, {:include_blank => 'Todos'}) if session[:usuario].cliente_id.to_i==0 %><br />
+  Del <%= select_date Date.current,:prefix=>"fecha_ini" %><br />
+  Al <%= select_date Date.current,:prefix=>"fecha_fin" %><br/>
+  Bodega <%= select :bodega, :id, Inventario.bodega_hash, {:include_blank => 'Todas'} %>
+ <%= image_tag('print.png') %> <%= radio_button :formato,:dato,0,:checked=>true%>
+  <%= image_tag('excel.png') %> <%= radio_button :formato,:dato,1%><%= submit_tag "->" %>
+<% end %></td></tr>
+
+
+</table>
+</center>
+
+
+</div>

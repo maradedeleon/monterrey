@@ -1,0 +1,24 @@
+<h1>Listing ajustes</h1>
+
+<table>
+  <tr>
+    <th>Inventario</th>
+    <th>Fecha</th>
+    <th>Tarimas</th>
+  </tr>
+
+<% @ajustes.each do |ajuste| %>
+  <tr>
+    <td><%=h ajuste.inventario_id %></td>
+    <td><%=h ajuste.fecha %></td>
+    <td><%=h ajuste.tarimas %></td>
+    <td><%= link_to 'Show', ajuste %></td>
+    <td><%= link_to 'Edit', edit_ajuste_path(ajuste) %></td>
+    <td><%= link_to 'Destroy', ajuste, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New ajuste', new_ajuste_path %>

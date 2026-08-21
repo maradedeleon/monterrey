@@ -1,0 +1,54 @@
+<% form_tag :action=>'kr01' do %>
+<div id="fondrepo">
+<br />
+<br />
+<br />
+<center>
+<table>
+<tr><td align="center" colspan="2"><h3>Kardex por Lote (k01)</h3></td></tr>
+
+<tr><td>Cliente </td>
+	<td>
+	  <%       if session[:usuario].cliente_id.to_i>0 %>
+	    <%= session[:usuario].cliente.nombre %>
+    <% else %>
+      <%= collection_select   :cliente,:id, Cliente.nombres_ordenados,
+                                   :id,
+                                   :nombre,
+                                   {:prompt => "Todos"},
+                                   {:onChange => remote_function(:url => { :action => "mostrar_lotes" },
+                                       :with => "'cliente=' + this.value")} %>
+    <% end %>
+  </td>
+</tr>
+
+<tr><td rowspan="2">Lote</td><td>
+		  <div id="forma">
+		    <% usuario=Usuario.find(session[:usuario].id) %>
+	      <%       if session[:usuario].cliente_id.to_i>0 %>
+	        <%= select :forma, :lote1, usuario.cliente.lotes_unicos,:include_blank=>"Todos", :onChange => remote_function(:url => { :action => "mostrar_lotes1" }, :with => "'cliente=' + this.value") %>
+	      <% else %>
+	        <%= select :forma, :lote1, Inventario.lotes_unicos, {:include_blank=>"Todos"}, {:onChange => remote_function(:url => { :action => "mostrar_lotes1" }, :with => "'cliente=' + this.value")} %>
+	      <% end %>
+	    </div>  
+	</td>
+  </tr>
+   <tr>
+  	 <td><div id="lote_"><%= text_field :forma, :lote, :size=>18 %></div></td>
+  </tr>
+  <tr><td>
+  Bodega</td><td> <%= select :bodega, :id, Inventario.bodega_hash, {:include_blank => 'Todas'} %> 
+   <%= image_tag('print.png') %> <%= radio_button :formato,:dato,0,:checked=>true%>
+  <%= image_tag('excel.png') %> <%= radio_button :formato,:dato,1%><%= submit_tag "->" %></td></tr>
+<% if session[:usuario].permiso==0 or session[:usuario].permiso==4 or session[:usuario].permiso==5 %>
+<tr><td>  Incluye Ceros</td><td> <%= check_box :forma, :formato %></td></tr>
+<% end %>
+
+
+</table>
+</td>
+</tr>
+</table>
+</center>
+</div>
+<% end %>

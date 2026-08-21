@@ -1,0 +1,1275 @@
+<style>
+  .pagina {	
+	 	  page-break-after: auto;
+		  min-height: 100vh;
+		}
+</style>
+<div class="pagina">
+<table width="100%">
+<tr>
+<td><img src="/images/logocc.png" /></td>
+<td align="left"></td>
+<td align="right">
+<table><tr><td height="30" align="right"><span class="style5">ORDEN:</span></td>
+<td width="200px" rowspan="2">
+  <table id="cuadro">
+  <tr>
+    <td bgcolor="#CCCCCC" align="center" class="style5">INGRESO   </td>
+  </tr>
+    <tr>
+    <td bgcolor="#CCCCCC" align="center" class="style5"><%= @inventarios.first.bodega_texto.upcase rescue nil%></td>
+  </tr>
+
+  </table>
+
+</td>
+</tr>
+<tr><td height="30" align="right"><span class="style5">BODEGA:</span></td>
+</tr>
+
+</table></td>
+</tr>
+</table>
+<table width="100%" class="style10" id="tabla">
+<tr bordercolor="#FFFFFF">
+<td></td>
+	<td id="bordetit" colspan="2"><span class="style10">DATOS DEL CLIENTE</span></td>
+    <td id="bordetit" colspan="2"><span class="style10">DATOS DEL TRANSPORTISTA</span></td>
+    <td id="bordetit" colspan="3"><div align="center" class="style10">DATOS DEL REGISTRO</div></td>
+</tr>
+
+<tr>
+<td></td>
+<td colspan="2" valign="center"  id="borde">
+	<table class="style10" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+	<td>EMPRESA:</td>
+	<td><%= @inventarios.first.cliente.nombre %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    <tr>
+	<td>DIVISIÓN:</td><td><%= @inventarios.first.division rescue nil %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    </table></td>
+ 
+ 
+ <td colspan="2" id="borde">
+	<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+    <tr>
+	<td>PILOTO:</td>
+	<td background="images/linea.png"><%= @inventarios.first.piloto rescue nil %></td>
+    <td height="30px" width="150px" background="images/linea.png"></td>
+    </tr>
+    <tr>
+	<td>TIPO DE TRANSPORTE:</td><td></td>
+    <td height="30px" width="150px" background="images/linea.png"><%= @inventarios.first.tipo_transporte_texto %></td>
+    </tr>
+    <tr>
+	<td>PLACAS:</td><td></td>
+    <td height="30px" width="150px" background="images/linea.png"><%= @inventarios.first.placas_vehiculo rescue nil %></td>
+    </tr>
+    </table></td>  
+ <td colspan="3" valign="center" id="borde">
+	<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+    <tr>
+	<td>NO. REGISTRO:</td>
+	<td style="font-size: 15px;"><%= @inventarios.first.orden_ml rescue nil %></td>
+    <td height="30px" width="20px"></td>
+    </tr>
+    <tr>
+	<td>FECHA:</td><td><%= fesp @inventarios.first.ingreso %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    </table></td>  
+</tr>
+<tr>
+<td></td>
+	<td id="bordetit" align="center">POLIZA</td>
+    <td id="bordetit" align="center">DESCRIPCIÓN PRODUCTO</td>
+    <td  id="bordetit" align="center">CANTIDAD</td>
+    <td  id="bordetit" align="center">PRESENTACIÓN</td>
+    <td  id="bordetit" align="center">CODIGO</td>
+    <td  id="bordetit" align="center">LOTE</td>
+    <td  id="bordetit" align="center">PESO KGS.</td>    
+</tr>
+<% a=0 %>
+<% observ="" %>
+<% for inventario in @inventarios%>
+<% observ=observ + " - "+inventario.observ %>
+<tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetd" align="center"><%= inventario.poliza rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.descripcion rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.unidades rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.presentacion rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.codigo_producto rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.lotes rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.peso_total rescue nil%>&nbsp;</td>
+</tr>
+
+
+
+<% end %>
+<% until a>13 %><tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+</tr>
+<% end %>
+<tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+</tr>
+
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">TOTALES:</td>
+		<td id="borde" align="center"><%= @inventarios.collect(&:unidades).sum rescue nil%>&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">USO DE CUADRILLA:</td>
+		<td id="borde" align="center"><%= sino(@inventarios.first.cuadrilla).upcase %></td>
+		<td colspan="4">&nbsp;</td>
+    </tr>
+    
+      <tr><td colspan="8">&nbsp;</td></tr>
+    
+      
+       <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">CONTENEDORES INGRESADOS:</td>
+		<td id="borde" align="center"><%= 	@inventarios.first.cant_contenedores rescue nil%></td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">NÚMERO DE CONTENEDORES:</td>
+		<td id="borde" colspan="3">&nbsp;&nbsp;&nbsp;&nbsp;<%= 	@inventarios.first.contenedor rescue nil%></td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">NOMBRE Y FIRMA DEL PILOTO:</td>
+		<td colspan="2" id="firma">&nbsp;</td>
+    </tr>
+    
+      <tr><td colspan="8">&nbsp;</td></tr>
+    
+         <tr><td colspan="8">&nbsp;</td></tr>
+    
+    <tr>
+<td></td>
+	<td id="bordetit" colspan="2">VALIDACIÓN DE INGRESO:</td>
+  
+    <td  id="bordetit"colspan="5">OBSERVACIONES:</td>
+   
+</tr>
+ <tr>
+<td></td>
+	<td id="borde" colspan="2">
+    
+   			<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+		    <tr>
+				<td></td><td height="60px">__________________________<br />
+                JEFE ALMACEN/SUPERVISOR</td>
+    		</tr>
+		    <tr>
+				<td>USUARIO: <%= @usuario %></td>
+			    <td height="30px" background="images/linea.png"></td>
+    		</tr>
+		    <tr>
+			<td>SELLO MONTERREY LOGISTICS</td>
+		    <td height="30px" background="images/linea.png"></td>
+		    </tr>
+    </table></td>
+    
+      <% observ=observ+" - "%>
+    <td  id="borde"colspan="5" align="center"><%= observ rescue nil%><br>Mercadería almacenada en <%= @inventarios.first.posicion rescue nil%><br />
+	TC: <%= @inventarios.first.placas_tc rescue nil%>&nbsp;&nbsp; - &nbsp;&nbsp;
+		MARCHAMO SAT: <%= @inventarios.first.marchamo_sat rescue nil%>&nbsp;&nbsp; - &nbsp;&nbsp;TOTAL TARIMAS: <%= @inventarios.collect(&:tarimas).sum.to_s rescue nil%>&nbsp;&nbsp;
+		<br>	
+		</td>
+   
+</tr>
+</table>
+<BR />
+<center>
+<div class="style10"><big><B>ORIGINAL</B></big>&nbsp;-&nbsp;BODEGA&nbsp;-&nbsp;CLIENTE&nbsp;-&nbsp;SEGURIDAD&nbsp;-&nbsp;CONTABILIDAD</div>
+</center>
+</div>
+<div class="pagina">
+<table width="100%">
+<tr>
+<td><img src="/images/logocc.png" /></td>
+<td align="left"></td>
+<td align="right">
+<table><tr><td height="30" align="right"><span class="style5">ORDEN:</span></td>
+<td width="200px" rowspan="2">
+  <table id="cuadro">
+  <tr>
+    <td bgcolor="#CCCCCC" align="center" class="style5">INGRESO   </td>
+  </tr>
+    <tr>
+    <td bgcolor="#CCCCCC" align="center" class="style5"><%= @inventarios.first.bodega_texto.upcase rescue nil%></td>
+  </tr>
+
+  </table>
+
+</td>
+</tr>
+<tr><td height="30" align="right"><span class="style5">BODEGA:</span></td>
+</tr>
+
+</table></td>
+</tr>
+</table>
+<table width="100%" class="style10" id="tabla">
+<tr bordercolor="#FFFFFF">
+<td></td>
+	<td id="bordetit" colspan="2"><span class="style10">DATOS DEL CLIENTE</span></td>
+    <td id="bordetit" colspan="2"><span class="style10">DATOS DEL TRANSPORTISTA</span></td>
+    <td id="bordetit" colspan="3"><div align="center" class="style10">DATOS DEL REGISTRO</div></td>
+</tr>
+
+<tr>
+<td></td>
+<td colspan="2" valign="center"  id="borde">
+	<table class="style10" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+	<td>EMPRESA:</td>
+	<td><%= @inventarios.first.cliente.nombre %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    <tr>
+	<td>DIVISIÓN:</td><td><%= @inventarios.first.division rescue nil %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    </table></td>
+ 
+ 
+ <td colspan="2" id="borde">
+	<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+    <tr>
+	<td>PILOTO:</td>
+	<td background="images/linea.png"><%= @inventarios.first.piloto rescue nil %></td>
+    <td height="30px" width="150px" background="images/linea.png"></td>
+    </tr>
+    <tr>
+	<td>TIPO DE TRANSPORTE:</td><td></td>
+    <td height="30px" width="150px" background="images/linea.png"><%= @inventarios.first.tipo_transporte_texto %></td>
+    </tr>
+    <tr>
+	<td>PLACAS:</td><td></td>
+    <td height="30px" width="150px" background="images/linea.png"><%= @inventarios.first.placas_vehiculo rescue nil %></td>
+    </tr>
+    </table></td>  
+ <td colspan="3" valign="center" id="borde">
+	<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+    <tr>
+	<td>NO. REGISTRO:</td>
+	<td style="font-size: 15px;"><%= @inventarios.first.orden_ml rescue nil %></td>
+    <td height="30px" width="20px"></td>
+    </tr>
+    <tr>
+	<td>FECHA:</td><td><%= fesp @inventarios.first.ingreso %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    </table></td>  
+</tr>
+<tr>
+<td></td>
+	<td id="bordetit" align="center">POLIZA</td>
+    <td id="bordetit" align="center">DESCRIPCIÓN PRODUCTO</td>
+    <td  id="bordetit" align="center">CANTIDAD</td>
+    <td  id="bordetit" align="center">PRESENTACIÓN</td>
+    <td  id="bordetit" align="center">CODIGO</td>
+    <td  id="bordetit" align="center">LOTE</td>
+    <td  id="bordetit" align="center">PESO KGS.</td>    
+</tr>
+<% a=0 %>
+<% observ="" %>
+<% for inventario in @inventarios%>
+<% observ=observ + " - "+inventario.observ %>
+<tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetd" align="center"><%= inventario.poliza rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.descripcion rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.unidades rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.presentacion rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.codigo_producto rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.lotes rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.peso_total rescue nil%>&nbsp;</td>
+</tr>
+
+
+
+<% end %>
+<% until a>13 %><tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+</tr>
+<% end %>
+<tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+</tr>
+
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">TOTALES:</td>
+		<td id="borde" align="center"><%= @inventarios.collect(&:unidades).sum rescue nil%>&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">USO DE CUADRILLA:</td>
+		<td id="borde" align="center"><%= sino(@inventarios.first.cuadrilla).upcase %></td>
+		<td colspan="4">&nbsp;</td>
+    </tr>
+    
+      <tr><td colspan="8">&nbsp;</td></tr>
+    
+      
+       <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">CONTENEDORES INGRESADOS:</td>
+		<td id="borde" align="center"><%= 	@inventarios.first.cant_contenedores rescue nil%></td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">NÚMERO DE CONTENEDORES:</td>
+		<td id="borde" colspan="3">&nbsp;&nbsp;&nbsp;&nbsp;<%= 	@inventarios.first.contenedor rescue nil%></td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">NOMBRE Y FIRMA DEL PILOTO:</td>
+		<td colspan="2" id="firma">&nbsp;</td>
+    </tr>
+    
+      <tr><td colspan="8">&nbsp;</td></tr>
+    
+         <tr><td colspan="8">&nbsp;</td></tr>
+    
+    <tr>
+<td></td>
+	<td id="bordetit" colspan="2">VALIDACIÓN DE INGRESO:</td>
+  
+    <td  id="bordetit"colspan="5">OBSERVACIONES:</td>
+   
+</tr>
+ <tr>
+<td></td>
+	<td id="borde" colspan="2">
+    
+   			<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+		    <tr>
+				<td></td><td height="60px">__________________________<br />
+                JEFE ALMACEN/SUPERVISOR</td>
+    		</tr>
+		    <tr>
+				<td>USUARIO: <%= @usuario %></td>
+			    <td height="30px" background="images/linea.png"></td>
+    		</tr>
+		    <tr>
+			<td>SELLO MONTERREY LOGISTICS</td>
+		    <td height="30px" background="images/linea.png"></td>
+		    </tr>
+    </table></td>
+    
+      <% observ=observ+" - "%>
+    <td  id="borde"colspan="5" align="center"><%= observ rescue nil%><br>Mercadería almacenada en <%= @inventarios.first.posicion rescue nil%><br />
+	TC: <%= @inventarios.first.placas_tc rescue nil%>&nbsp;&nbsp; - &nbsp;&nbsp;
+		MARCHAMO SAT: <%= @inventarios.first.marchamo_sat rescue nil%>&nbsp;&nbsp; - &nbsp;&nbsp;TOTAL TARIMAS: <%= @inventarios.collect(&:tarimas).sum.to_s rescue nil%>&nbsp;&nbsp;
+		<br>	
+		</td>
+   
+</tr>
+</table>
+<BR />
+<center>
+<div class="style10">ORIGINAL&nbsp;-&nbsp;<big><B>BODEGA</B></big>&nbsp;-&nbsp;CLIENTE&nbsp;-&nbsp;SEGURIDAD&nbsp;-&nbsp;CONTABILIDAD</div>
+</center>
+</div>
+<div class="pagina">
+<table width="100%">
+<tr>
+<td><img src="/images/logocc.png" /></td>
+<td align="left"></td>
+<td align="right">
+<table><tr><td height="30" align="right"><span class="style5">ORDEN:</span></td>
+<td width="200px" rowspan="2">
+  <table id="cuadro">
+  <tr>
+    <td bgcolor="#CCCCCC" align="center" class="style5">INGRESO   </td>
+  </tr>
+    <tr>
+    <td bgcolor="#CCCCCC" align="center" class="style5"><%= @inventarios.first.bodega_texto.upcase rescue nil%></td>
+  </tr>
+
+  </table>
+
+</td>
+</tr>
+<tr><td height="30" align="right"><span class="style5">BODEGA:</span></td>
+</tr>
+
+</table></td>
+</tr>
+</table>
+<table width="100%" class="style10" id="tabla">
+<tr bordercolor="#FFFFFF">
+<td></td>
+	<td id="bordetit" colspan="2"><span class="style10">DATOS DEL CLIENTE</span></td>
+    <td id="bordetit" colspan="2"><span class="style10">DATOS DEL TRANSPORTISTA</span></td>
+    <td id="bordetit" colspan="3"><div align="center" class="style10">DATOS DEL REGISTRO</div></td>
+</tr>
+
+<tr>
+<td></td>
+<td colspan="2" valign="center"  id="borde">
+	<table class="style10" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+	<td>EMPRESA:</td>
+	<td><%= @inventarios.first.cliente.nombre %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    <tr>
+	<td>DIVISIÓN:</td><td><%= @inventarios.first.division rescue nil %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    </table></td>
+ 
+ 
+ <td colspan="2" id="borde">
+	<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+    <tr>
+	<td>PILOTO:</td>
+	<td background="images/linea.png"><%= @inventarios.first.piloto rescue nil %></td>
+    <td height="30px" width="150px" background="images/linea.png"></td>
+    </tr>
+    <tr>
+	<td>TIPO DE TRANSPORTE:</td><td></td>
+    <td height="30px" width="150px" background="images/linea.png"><%= @inventarios.first.tipo_transporte_texto %></td>
+    </tr>
+    <tr>
+	<td>PLACAS:</td><td></td>
+    <td height="30px" width="150px" background="images/linea.png"><%= @inventarios.first.placas_vehiculo rescue nil %></td>
+    </tr>
+    </table></td>  
+ <td colspan="3" valign="center" id="borde">
+	<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+    <tr>
+	<td>NO. REGISTRO:</td>
+	<td style="font-size: 15px;"><%= @inventarios.first.orden_ml rescue nil %></td>
+    <td height="30px" width="20px"></td>
+    </tr>
+    <tr>
+	<td>FECHA:</td><td><%= fesp @inventarios.first.ingreso %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    </table></td>  
+</tr>
+<tr>
+<td></td>
+	<td id="bordetit" align="center">POLIZA</td>
+    <td id="bordetit" align="center">DESCRIPCIÓN PRODUCTO</td>
+    <td  id="bordetit" align="center">CANTIDAD</td>
+    <td  id="bordetit" align="center">PRESENTACIÓN</td>
+    <td  id="bordetit" align="center">CODIGO</td>
+    <td  id="bordetit" align="center">LOTE</td>
+    <td  id="bordetit" align="center">PESO KGS.</td>    
+</tr>
+<% a=0 %>
+<% observ="" %>
+<% for inventario in @inventarios%>
+<% observ=observ + " - "+inventario.observ %>
+<tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetd" align="center"><%= inventario.poliza rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.descripcion rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.unidades rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.presentacion rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.codigo_producto rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.lotes rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.peso_total rescue nil%>&nbsp;</td>
+</tr>
+
+
+
+<% end %>
+<% until a>13 %><tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+</tr>
+<% end %>
+<tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+</tr>
+
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">TOTALES:</td>
+		<td id="borde" align="center"><%= @inventarios.collect(&:unidades).sum rescue nil%>&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">USO DE CUADRILLA:</td>
+		<td id="borde" align="center"><%= sino(@inventarios.first.cuadrilla).upcase %></td>
+		<td colspan="4">&nbsp;</td>
+    </tr>
+    
+      <tr><td colspan="8">&nbsp;</td></tr>
+    
+      
+       <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">CONTENEDORES INGRESADOS:</td>
+		<td id="borde" align="center"><%= 	@inventarios.first.cant_contenedores rescue nil%></td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">NÚMERO DE CONTENEDORES:</td>
+		<td id="borde" colspan="3">&nbsp;&nbsp;&nbsp;&nbsp;<%= 	@inventarios.first.contenedor rescue nil%></td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">NOMBRE Y FIRMA DEL PILOTO:</td>
+		<td colspan="2" id="firma">&nbsp;</td>
+    </tr>
+    
+      <tr><td colspan="8">&nbsp;</td></tr>
+    
+         <tr><td colspan="8">&nbsp;</td></tr>
+    
+    <tr>
+<td></td>
+	<td id="bordetit" colspan="2">VALIDACIÓN DE INGRESO:</td>
+  
+    <td  id="bordetit"colspan="5">OBSERVACIONES:</td>
+   
+</tr>
+ <tr>
+<td></td>
+	<td id="borde" colspan="2">
+    
+   			<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+		    <tr>
+				<td></td><td height="60px">__________________________<br />
+                JEFE ALMACEN/SUPERVISOR</td>
+    		</tr>
+		    <tr>
+				<td>USUARIO: <%= @usuario %></td>
+			    <td height="30px" background="images/linea.png"></td>
+    		</tr>
+		    <tr>
+			<td>SELLO MONTERREY LOGISTICS</td>
+		    <td height="30px" background="images/linea.png"></td>
+		    </tr>
+    </table></td>
+    
+      <% observ=observ+" - "%>
+    <td  id="borde"colspan="5" align="center"><%= observ rescue nil%><br>Mercadería almacenada en <%= @inventarios.first.posicion rescue nil%><br />
+	TC: <%= @inventarios.first.placas_tc rescue nil%>&nbsp;&nbsp; - &nbsp;&nbsp;
+		MARCHAMO SAT: <%= @inventarios.first.marchamo_sat rescue nil%>&nbsp;&nbsp; - &nbsp;&nbsp;TOTAL TARIMAS: <%= @inventarios.collect(&:tarimas).sum.to_s rescue nil%>&nbsp;&nbsp;
+		<br>	
+		</td>
+   
+</tr>
+</table>
+<BR />
+<center>
+<div class="style10">ORIGINAL&nbsp;-&nbsp;BODEGA&nbsp;-&nbsp;<big><B>CLIENTE</B></big>&nbsp;-&nbsp;SEGURIDAD&nbsp;-&nbsp;CONTABILIDAD</div>
+</center>
+</div>
+<div class="pagina">
+<table width="100%">
+<tr>
+<td><img src="/images/logocc.png" /></td>
+<td align="left"></td>
+<td align="right">
+<table><tr><td height="30" align="right"><span class="style5">ORDEN:</span></td>
+<td width="200px" rowspan="2">
+  <table id="cuadro">
+  <tr>
+    <td bgcolor="#CCCCCC" align="center" class="style5">INGRESO   </td>
+  </tr>
+    <tr>
+    <td bgcolor="#CCCCCC" align="center" class="style5"><%= @inventarios.first.bodega_texto.upcase rescue nil%></td>
+  </tr>
+
+  </table>
+
+</td>
+</tr>
+<tr><td height="30" align="right"><span class="style5">BODEGA:</span></td>
+</tr>
+
+</table></td>
+</tr>
+</table>
+<table width="100%" class="style10" id="tabla">
+<tr bordercolor="#FFFFFF">
+<td></td>
+	<td id="bordetit" colspan="2"><span class="style10">DATOS DEL CLIENTE</span></td>
+    <td id="bordetit" colspan="2"><span class="style10">DATOS DEL TRANSPORTISTA</span></td>
+    <td id="bordetit" colspan="3"><div align="center" class="style10">DATOS DEL REGISTRO</div></td>
+</tr>
+
+<tr>
+<td></td>
+<td colspan="2" valign="center"  id="borde">
+	<table class="style10" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+	<td>EMPRESA:</td>
+	<td><%= @inventarios.first.cliente.nombre %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    <tr>
+	<td>DIVISIÓN:</td><td><%= @inventarios.first.division rescue nil %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    </table></td>
+ 
+ 
+ <td colspan="2" id="borde">
+	<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+    <tr>
+	<td>PILOTO:</td>
+	<td background="images/linea.png"><%= @inventarios.first.piloto rescue nil %></td>
+    <td height="30px" width="150px" background="images/linea.png"></td>
+    </tr>
+    <tr>
+	<td>TIPO DE TRANSPORTE:</td><td></td>
+    <td height="30px" width="150px" background="images/linea.png"><%= @inventarios.first.tipo_transporte_texto %></td>
+    </tr>
+    <tr>
+	<td>PLACAS:</td><td></td>
+    <td height="30px" width="150px" background="images/linea.png"><%= @inventarios.first.placas_vehiculo rescue nil %></td>
+    </tr>
+    </table></td>  
+ <td colspan="3" valign="center" id="borde">
+	<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+    <tr>
+	<td>NO. REGISTRO:</td>
+	<td style="font-size: 15px;"><%= @inventarios.first.orden_ml rescue nil %></td>
+    <td height="30px" width="20px"></td>
+    </tr>
+    <tr>
+	<td>FECHA:</td><td><%= fesp @inventarios.first.ingreso %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    </table></td>  
+</tr>
+<tr>
+<td></td>
+	<td id="bordetit" align="center">POLIZA</td>
+    <td id="bordetit" align="center">DESCRIPCIÓN PRODUCTO</td>
+    <td  id="bordetit" align="center">CANTIDAD</td>
+    <td  id="bordetit" align="center">PRESENTACIÓN</td>
+    <td  id="bordetit" align="center">CODIGO</td>
+    <td  id="bordetit" align="center">LOTE</td>
+    <td  id="bordetit" align="center">PESO KGS.</td>    
+</tr>
+<% a=0 %>
+<% observ="" %>
+<% for inventario in @inventarios%>
+<% observ=observ + " - "+inventario.observ %>
+<tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetd" align="center"><%= inventario.poliza rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.descripcion rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.unidades rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.presentacion rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.codigo_producto rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.lotes rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.peso_total rescue nil%>&nbsp;</td>
+</tr>
+
+
+
+<% end %>
+<% until a>13 %><tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+</tr>
+<% end %>
+<tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+</tr>
+
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">TOTALES:</td>
+		<td id="borde" align="center"><%= @inventarios.collect(&:unidades).sum rescue nil%>&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">USO DE CUADRILLA:</td>
+		<td id="borde" align="center"><%= sino(@inventarios.first.cuadrilla).upcase %></td>
+		<td colspan="4">&nbsp;</td>
+    </tr>
+    
+      <tr><td colspan="8">&nbsp;</td></tr>
+    
+      
+       <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">CONTENEDORES INGRESADOS:</td>
+		<td id="borde" align="center"><%= 	@inventarios.first.cant_contenedores rescue nil%></td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">NÚMERO DE CONTENEDORES:</td>
+		<td id="borde" colspan="3">&nbsp;&nbsp;&nbsp;&nbsp;<%= 	@inventarios.first.contenedor rescue nil%></td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">NOMBRE Y FIRMA DEL PILOTO:</td>
+		<td colspan="2" id="firma">&nbsp;</td>
+    </tr>
+    
+      <tr><td colspan="8">&nbsp;</td></tr>
+    
+         <tr><td colspan="8">&nbsp;</td></tr>
+    
+    <tr>
+<td></td>
+	<td id="bordetit" colspan="2">VALIDACIÓN DE INGRESO:</td>
+  
+    <td  id="bordetit"colspan="5">OBSERVACIONES:</td>
+   
+</tr>
+ <tr>
+<td></td>
+	<td id="borde" colspan="2">
+    
+   			<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+		    <tr>
+				<td></td><td height="60px">__________________________<br />
+                JEFE ALMACEN/SUPERVISOR</td>
+    		</tr>
+		    <tr>
+				<td>USUARIO: <%= @usuario %></td>
+			    <td height="30px" background="images/linea.png"></td>
+    		</tr>
+		    <tr>
+			<td>SELLO MONTERREY LOGISTICS</td>
+		    <td height="30px" background="images/linea.png"></td>
+		    </tr>
+    </table></td>
+    
+      <% observ=observ+" - "%>
+    <td  id="borde"colspan="5" align="center"><%= observ rescue nil%><br>Mercadería almacenada en <%= @inventarios.first.posicion rescue nil%><br />
+	TC: <%= @inventarios.first.placas_tc rescue nil%>&nbsp;&nbsp; - &nbsp;&nbsp;
+		MARCHAMO SAT: <%= @inventarios.first.marchamo_sat rescue nil%>&nbsp;&nbsp; - &nbsp;&nbsp;TOTAL TARIMAS: <%= @inventarios.collect(&:tarimas).sum.to_s rescue nil%>&nbsp;&nbsp;
+		<br>	
+		</td>
+   
+</tr>
+</table>
+<BR />
+<center>
+<div class="style10">ORIGINAL&nbsp;-&nbsp;BODEGA&nbsp;-&nbsp;CLIENTE&nbsp;-&nbsp;<big><B>SEGURIDAD</B></big>&nbsp;-&nbsp;CONTABILIDAD</div>
+</center>
+</div>
+<div>
+<table width="100%">
+<tr>
+<td><img src="/images/logocc.png" /></td>
+<td align="left"></td>
+<td align="right">
+<table><tr><td height="30" align="right"><span class="style5">ORDEN:</span></td>
+<td width="200px" rowspan="2">
+  <table id="cuadro">
+  <tr>
+    <td bgcolor="#CCCCCC" align="center" class="style5">INGRESO   </td>
+  </tr>
+    <tr>
+    <td bgcolor="#CCCCCC" align="center" class="style5"><%= @inventarios.first.bodega_texto.upcase rescue nil%></td>
+  </tr>
+
+  </table>
+
+</td>
+</tr>
+<tr><td height="30" align="right"><span class="style5">BODEGA:</span></td>
+</tr>
+
+</table></td>
+</tr>
+</table>
+<table width="100%" class="style10" id="tabla">
+<tr bordercolor="#FFFFFF">
+<td></td>
+	<td id="bordetit" colspan="2"><span class="style10">DATOS DEL CLIENTE</span></td>
+    <td id="bordetit" colspan="2"><span class="style10">DATOS DEL TRANSPORTISTA</span></td>
+    <td id="bordetit" colspan="3"><div align="center" class="style10">DATOS DEL REGISTRO</div></td>
+</tr>
+
+<tr>
+<td></td>
+<td colspan="2" valign="center"  id="borde">
+	<table class="style10" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+	<td>EMPRESA:</td>
+	<td><%= @inventarios.first.cliente.nombre %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    <tr>
+	<td>DIVISIÓN:</td><td><%= @inventarios.first.division rescue nil %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    </table></td>
+ 
+ 
+ <td colspan="2" id="borde">
+	<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+    <tr>
+	<td>PILOTO:</td>
+	<td background="images/linea.png"><%= @inventarios.first.piloto rescue nil %></td>
+    <td height="30px" width="150px" background="images/linea.png"></td>
+    </tr>
+    <tr>
+	<td>TIPO DE TRANSPORTE:</td><td></td>
+    <td height="30px" width="150px" background="images/linea.png"><%= @inventarios.first.tipo_transporte_texto %></td>
+    </tr>
+    <tr>
+	<td>PLACAS:</td><td></td>
+    <td height="30px" width="150px" background="images/linea.png"><%= @inventarios.first.placas_vehiculo rescue nil %></td>
+    </tr>
+    </table></td>  
+ <td colspan="3" valign="center" id="borde">
+	<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+    <tr>
+	<td>NO. REGISTRO:</td>
+	<td style="font-size: 15px;"><%= @inventarios.first.orden_ml rescue nil %></td>
+    <td height="30px" width="20px"></td>
+    </tr>
+    <tr>
+	<td>FECHA:</td><td><%= fesp @inventarios.first.ingreso %></td>
+    <td height="30px" width="20px" background="images/linea.png"></td>
+    </tr>
+    </table></td>  
+</tr>
+<tr>
+<td></td>
+	<td id="bordetit" align="center">POLIZA</td>
+    <td id="bordetit" align="center">DESCRIPCIÓN PRODUCTO</td>
+    <td  id="bordetit" align="center">CANTIDAD</td>
+    <td  id="bordetit" align="center">PRESENTACIÓN</td>
+    <td  id="bordetit" align="center">CODIGO</td>
+    <td  id="bordetit" align="center">LOTE</td>
+    <td  id="bordetit" align="center">PESO KGS.</td>    
+</tr>
+<% a=0 %>
+<% observ="" %>
+<% for inventario in @inventarios%>
+<% observ=observ + " - "+inventario.observ %>
+<tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetd" align="center"><%= inventario.poliza rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.descripcion rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.unidades rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.presentacion rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.codigo_producto rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.lotes rescue nil%>&nbsp;</td>
+	<td id="bordetd" align="center"><%= inventario.peso_total rescue nil%>&nbsp;</td>
+</tr>
+
+
+
+<% end %>
+<% until a>13 %><tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+	<td id="bordetd" align="center">-&nbsp;</td>
+</tr>
+<% end %>
+<tr>
+<td><div align="right"><%= a+=1 %></div></td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+	<td id="bordetdf" align="center">-&nbsp;</td>
+</tr>
+
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">TOTALES:</td>
+		<td id="borde" align="center"><%= @inventarios.collect(&:unidades).sum rescue nil%>&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">USO DE CUADRILLA:</td>
+		<td id="borde" align="center"><%= sino(@inventarios.first.cuadrilla).upcase %></td>
+		<td colspan="4">&nbsp;</td>
+    </tr>
+    
+      <tr><td colspan="8">&nbsp;</td></tr>
+    
+      
+       <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">CONTENEDORES INGRESADOS:</td>
+		<td id="borde" align="center"><%= 	@inventarios.first.cant_contenedores rescue nil%></td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">NÚMERO DE CONTENEDORES:</td>
+		<td id="borde" colspan="3">&nbsp;&nbsp;&nbsp;&nbsp;<%= 	@inventarios.first.contenedor rescue nil%></td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+		<td id="borde">&nbsp;</td>
+    </tr>
+    
+    <tr><td colspan="8">&nbsp;</td></tr>
+    
+    
+    
+    <tr>
+  		<td>&nbsp;</td>
+		<td></td>
+		<td align="right">NOMBRE Y FIRMA DEL PILOTO:</td>
+		<td colspan="2" id="firma">&nbsp;</td>
+    </tr>
+    
+      <tr><td colspan="8">&nbsp;</td></tr>
+    
+         <tr><td colspan="8">&nbsp;</td></tr>
+    
+    <tr>
+<td></td>
+	<td id="bordetit" colspan="2">VALIDACIÓN DE INGRESO:</td>
+  
+    <td  id="bordetit"colspan="5">OBSERVACIONES:</td>
+   
+</tr>
+ <tr>
+<td></td>
+	<td id="borde" colspan="2">
+    
+   			<table class="style10" width="100%"  cellpadding="0" cellspacing="0">
+		    <tr>
+				<td></td><td height="60px">__________________________<br />
+                JEFE ALMACEN/SUPERVISOR</td>
+    		</tr>
+		    <tr>
+				<td>USUARIO: <%= @usuario %></td>
+			    <td height="30px" background="images/linea.png"></td>
+    		</tr>
+		    <tr>
+			<td>SELLO MONTERREY LOGISTICS</td>
+		    <td height="30px" background="images/linea.png"></td>
+		    </tr>
+    </table></td>
+    
+      <% observ=observ+" - "%>
+    <td  id="borde"colspan="5" align="center"><%= observ rescue nil%><br>Mercadería almacenada en <%= @inventarios.first.posicion rescue nil%><br />
+	TC: <%= @inventarios.first.placas_tc rescue nil%>&nbsp;&nbsp; - &nbsp;&nbsp;
+		MARCHAMO SAT: <%= @inventarios.first.marchamo_sat rescue nil%>&nbsp;&nbsp; - &nbsp;&nbsp;TOTAL TARIMAS: <%= @inventarios.collect(&:tarimas).sum.to_s rescue nil%>&nbsp;&nbsp;
+		<br>	
+		</td>
+   
+</tr>
+</table>
+<BR />
+<center>
+<div class="style10">ORIGINAL&nbsp;-&nbsp;BODEGA&nbsp;-&nbsp;CLIENTE&nbsp;-&nbsp;SEGURIDAD&nbsp;-&nbsp;<big><B>CONTABILIDAD</B></big></div>
+</div>

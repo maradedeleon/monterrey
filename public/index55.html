@@ -1,0 +1,169 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="/stylesheets/style.css" rel="stylesheet" type="text/css" />
+<title>Monterrey</title>
+</head>
+
+<body  bgcolor="#062553">
+
+<div id="pagina">
+    <div id="menu">
+    <table border="0" width="100%">
+    <tr>
+    <td width="276"><img src="/images/logofo.png"/>
+    </td>
+    <td valign="bottom" align="left">
+ 
+    </tr>
+    </table>
+    
+   
+
+    
+    </div>
+    </div>
+    <div id="contenidousu">
+	<div id="aplicacionusu"><center>
+			<form id="form1" name="form1">
+<table width="100%" border="0" cellpadding="0" cellspacing="0" id="tabusu">
+  <tr height="180">
+    <td></td>
+    <td align="center" background="/images/fondousu.png" width="372">
+     <table>
+      <tr align="left">
+        <td align="left">Usuario</td>
+        <td><input  name="usuario" id="usuario" type="text" size="18" /></td>
+      </tr>
+      <tr align="left">
+        <td align="left">Clave</td>
+        <td><input name="password" id="password" type="password" size="19" /></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td><label>
+          <input type="submit" name="Ingresar" id="Ingresar" value="Ingresar" onclick="ingreso()" />
+        </label></td>
+      </tr>
+    </table>
+
+    <td></td>
+  </tr>
+ 
+</table>
+</form><br /><br /><br />
+ <img src="images/aplicacion.png"  /></center>
+    </div>
+    </div>
+   
+
+<script>
+function ingreso()
+{
+   if ((document.getElementById('usuario').value=='admin') && (document.getElementById('password').value=='1234'))
+   {
+   	window.open("/clientes");
+   }else
+   {  
+    	alert ("Datos Incorrectos");   
+   }
+}
+
+function abrir(numero){
+	
+	if (numero==1){
+			if (document.getElementById('men1').style.display=='none') {
+			
+			document.getElementById('men1').style.display='block';
+		    document.getElementById('men2').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('men5').style.display='none';
+			document.getElementById('menu1').background='/images/fondopeson.png';
+			document.getElementById('menu2').background='/images/fondopes.png';
+			document.getElementById('menu3').background='/images/fondopes.png';
+			document.getElementById('menu4').background='/images/fondopes.png';
+			document.getElementById('menu5').background='/images/fondopes.png';
+			
+		}else	{document.getElementById('men1').style.display='none';
+			document.getElementById('menu1').background='/images/fondopes.png';
+		}
+	}
+	
+	if (numero==2){
+		if (document.getElementById('men2').style.display=='none') {
+			//document.getElementById('men2').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('men5').style.display='none';
+			document.getElementById('menu2').background='/images/fondopeson.png';
+			document.getElementById('menu1').background='/images/fondopes.png';
+			document.getElementById('menu3').background='/images/fondopes.png';
+			document.getElementById('menu4').background='/images/fondopes.png';
+			document.getElementById('menu5').background='/images/fondopes.png';
+		}else	{document.getElementById('men2').style.display='none';
+			document.getElementById('menu2').background='/images/fondopes.png';
+		}
+	}
+	
+	if (numero==3){
+		if (document.getElementById('men3').style.display=='none') {
+			document.getElementById('menu3').background='/images/fondopeson.png';
+			document.getElementById('menu2').background='/images/fondopes.png';
+			document.getElementById('menu1').background='/images/fondopes.png';
+			document.getElementById('menu4').background='/images/fondopes.png';
+			document.getElementById('menu5').background='/images/fondopes.png';
+			document.getElementById('men3').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men2').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('men5').style.display='none';
+		}else	{document.getElementById('men3').style.display='none';
+			document.getElementById('menu3').background='/images/fondopes.png';
+		}
+	}
+	
+	if (numero==4){
+		if (document.getElementById('men4').style.display=='none') {
+			document.getElementById('menu4').background='/images/fondopeson.png';
+			document.getElementById('menu2').background='/images/fondopes.png';
+			document.getElementById('menu3').background='/images/fondopes.png';
+			document.getElementById('menu1').background='/images/fondopes.png';
+			document.getElementById('menu5').background='/images/fondopes.png';
+			document.getElementById('men4').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men2').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men5').style.display='none';
+		}else	{document.getElementById('men4').style.display='none';
+			document.getElementById('menu4').background='/images/fondopes.png';
+		}
+	}
+	
+	if (numero==5){
+		if (document.getElementById('men5').style.display=='none') {
+			document.getElementById('men5').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men2').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('menu5').background='/images/fondopeson.png';
+			document.getElementById('menu2').background='/images/fondopes.png';
+			document.getElementById('menu3').background='/images/fondopes.png';
+			document.getElementById('menu4').background='/images/fondopes.png';
+			document.getElementById('menu1').background='/images/fondopes.png';
+		}else	{document.getElementById('men5').style.display='none';
+			document.getElementById('menu5').background='/images/fondopes.png';
+		}
+	}
+	
+	
+	
+}
+
+
+</script>
+</body>
+</html>

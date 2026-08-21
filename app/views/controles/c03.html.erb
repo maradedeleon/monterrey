@@ -1,0 +1,28 @@
+<div id="fondrepo">
+<br />
+<br />
+<br />
+<br />
+<br />
+<center>
+<table>
+<tr><td align="center" colspan="2"><h3>Inventario por producto (c03)</h3></td></tr>
+<% form_tag :action=>'c03' do %>
+<tr><td>Cliente</td>
+	<td><%= collection_select(:cliente, :id, Cliente.all,:id, :nombre, {:include_blank => 'Todos'}) %></td>
+</tr>
+
+<tr><td>Producto</td>
+	<td><%= collection_select(:inventario, :descripcion, Inventario.all,:descripcion, :descripcion, {:include_blank => 'Todos'}) %></td>
+  </tr>
+  <tr><td>
+  Bodega</td><td> <%= select :bodega, :id, Inventario.bodega_hash, {:include_blank => 'Todas'} %><%= submit_tag "->" %></td></tr>
+  
+<% end %>
+
+</table>
+</td>
+</tr>
+</table>
+</center>
+</div>

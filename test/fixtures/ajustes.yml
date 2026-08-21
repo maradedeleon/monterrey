@@ -1,0 +1,11 @@
+# Read about fixtures at http://ar.rubyonrails.org/classes/Fixtures.html
+
+one:
+  inventario_id: 1
+  fecha: 2011-06-09
+  tarimas: 1
+
+two:
+  inventario_id: 1
+  fecha: 2011-06-09
+  tarimas: 1

@@ -1,0 +1,13 @@
+<h1>Modificando Registro</h1>
+<% form_for(@detalle) do |f| %>
+  <%= f.error_messages %>
+  <%= render :partial=>"edit" ,:locals=>{:f=>f} %>
+  <p>
+    <%= f.submit 'Modificar Registro' %>
+  </p>
+<% end %>
+
+
+
+
+

@@ -1,0 +1,54 @@
+<div id="fondrepo">
+  <br />
+  <br />
+  <h2>Kardex por Rango</h2>
+
+  <form action="/reportes/kardex" method="get">
+    <table>
+      <tr>
+        <td><b>Cliente</b></td>
+        <td>
+          <select name="cliente_id">
+            <% @clientes.each do |c| %>
+              <option value="<%= c.id %>" <%= (c.id.to_i == @cliente_default.to_i) ? 'selected="selected"' : '' %>>
+                <%= c.nombre %>
+              </option>
+            <% end %>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>Póliza</b></td>
+        <td>
+          <input type="text" name="poliza" />
+          <small>Opcional. Puede escribir solo algunos digitos o dejarla en blanco para todas.</small>
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>Fecha desde</b></td>
+        <td>
+          <input type="date" name="fecha_desde" value="<%= @fecha_desde_default %>" />
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>Fecha hasta</b> <br>(exclusiva)</td>
+        <td>
+          <input type="date" name="fecha_hasta" value="<%= @fecha_hasta_default %>" />
+          <small>Ejemplo: para todo 2026, desde 2026-01-01 hasta 2027-01-01</small>
+        </td>
+      </tr>
+
+      <tr>
+        <td></td>
+        <td style="padding-top:10px;">
+          <button type="submit" name="format" value="csv">Descargar CSV</button>
+          &nbsp;
+          <button type="submit" name="format" value="xls">Descargar XLS</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>

@@ -1,0 +1,2 @@
+page << "document.forms[1].detalle_dai_total.value=document.forms[1].detalle_dai_unitario.value*document.forms[1].detalle_unidades.value"
+flash[:viene]="orden"

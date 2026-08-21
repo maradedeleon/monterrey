@@ -1,0 +1,50 @@
+usuario@PDI:~/rails/monterrey/db$ sqlite3 development.sqlite3
+SQLite version 3.22.0 2018-01-22 18:45:57
+Enter ".help" for usage hints.
+sqlite> .schema
+CREATE TABLE IF NOT EXISTS "schema_migrations" ("version" varchar(255) NOT NULL);
+CREATE TABLE IF NOT EXISTS "clientes" ("id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "nombre" varchar(255), "direccion" varchar(255), "email" varchar(255), "contacto" varchar(255), "telefono" varchar(255), "created_at" datetime, "updated_at" datetime, division string, "fiscal" integer, "catalogo" integer, "activo" integer, "reportes" integer);
+CREATE TABLE sqlite_sequence(name,seq);
+CREATE TABLE IF NOT EXISTS "usuarios" ("id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "email" varchar(255), "clave" varchar(255), "permiso" integer, "created_at" datetime, "updated_at" datetime, usu string, cliente_id int, sesion_ant datetime, sesion_act datetime, visitas integer, informe integer, "accion" varchar(255));
+CREATE TABLE IF NOT EXISTS "contactos" ("id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "cliente_id" integer, "nombre"  varchar(255), "puesto"  varchar(255), "email"  varchar(255),  "telefono"  varchar(255));
+CREATE TABLE movimientos (poliza_salida varchar(255), id INTEGER PRIMARY KEY, fecha date, inventario_id integer, unidades integer, saldo_unidades integer, tarimas integer, saldo_tarimas integer, documento varchar(255), created_at datetime, updated_at datetime, peso_total float, valor_cif float);
+CREATE TABLE IF NOT EXISTS "almacenes" ("id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "descripcion" varchar(255), "created_at" datetime, "updated_at" datetime, nombre string);
+CREATE UNIQUE INDEX "unique_schema_migrations" ON "schema_migrations" ("version");
+CREATE TABLE IF NOT EXISTS "ajustes" ("id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "inventario_id" integer, "fecha" date, "tarimas" integer, "created_at" datetime, "updated_at" datetime);
+CREATE TABLE bitacoras (id integer primary key, ip string, usuario_id integer, controlador string, accion string, elemento integer, parametros string, created_at datetime, updated_at datetime);
+CREATE TABLE IF NOT EXISTS "ordenes" ("id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "orden" varchar(255), "tuplas" INTEGER, "tipo" INTEGER, "impreso" INTEGER, "cliente_id" INTEGER);
+CREATE INDEX ajustes_inventario_id on ajustes (inventario_id);
+CREATE INDEX bitacoras_usuario_id on bitacoras (usuario_id);
+CREATE INDEX movimientos_inventario_id on movimientos (inventario_id);
+CREATE INDEX ordenes_orden on ordenes (orden);
+CREATE TABLE IF NOT EXISTS "productos" ("id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "codigo" varchar(255), "descripcion" varchar(255), "factor" FLOAT, "cliente_id" INTEGER, "created_at" datetime, "updated_at" datetime, "unidad_medida" varchar(255), "marca" varchar(255), "origen" varchar(255), "cluster" varchar(255), "segmento" varchar(255), "edad_vida" varchar(255));
+CREATE INDEX productos_cliente_id on productos (cliente_id);
+CREATE TABLE IF NOT EXISTS "inventarios" ("id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "cliente_id" integer, "descripcion" text, "no_pedido" varchar(255), "factura" varchar(255), "ingreso" date, "poliza" varchar(255), "orden_ml" varchar(255), "unidades" integer, "tarimas" float, "lotes" varchar(255), "peso_total" float, "observ" text, "poliza_salida" varchar(255), "fecha_salida" date, "posicion" varchar(255), "fecha_vencimiento" date, "bodega" integer, "saldo_unidades" integer, "saldo_tarimas" float, "fecha_saldo" date, "danos" varchar(255), "created_at" datetime, "updated_at" datetime, "piloto" varchar(255), "placas_vehiculo" varchar(255), "placas_tc" varchar(255), "tipo_transporte" integer, "transaccion" varchar(255), "registro" varchar(255), "cuadrilla" integer, "hora" time, "contenedor" varchar(255), "cant_contenedores" integer, "presentacion" varchar(255), "precio_unitario" float, "valor_cif" float, "codigo_producto" varchar(255), "status" integer, "calibre" varchar(255), "espesor" varchar(255), "dureza" varchar(255), "no_serie" varchar(255), "no_modelo" varchar(255), "metros_cuadrados" float, "peso_unitario" float, "entrada_id" integer, "marchamo_sat" varchar(255), "vision" varchar(255), "division" varchar(255), "tipocobro" varchar(255), "almacen_id" integer, "saldo_metros_cuadrados" float, "orden_compra" varchar(255), "observgen" text, dai_unitario float, iva_unitario float, dai_total float, iva_total float, cif_total float, "producto_id" integer, "parciales" integer, "codigo_anterior" varchar(255), "poliza_ant" varchar(255), "descripcion_ant" text);
+CREATE INDEX inventarios_cliente_id on inventarios (cliente_id);
+CREATE INDEX inventarios_orden_ml on inventarios (orden_ml);
+CREATE TABLE IF NOT EXISTS "detalles" ("id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "inventario_id" integer, "poliza" varchar(255), "orden_ml" varchar(255), "unidades" integer, "tarimas" float, "peso_unitario" float, "peso_total" float, "observ" text, "fecha" datetime, "piloto" varchar(255), "placas_vehiculo" varchar(255), "placas_tc" varchar(255), "tipo_transporte" integer, "transaccion" varchar(255), "cuadrilla" integer, "contenedor" varchar(255), "cant_contenedores" integer, "precio_unitario" float, "valor_cif" float, "status" integer, "marchamo_sat" varchar(255), "created_at" datetime, "updated_at" datetime, metros_cuadrados float, cif_total float, dai_total float, iva_total float, iva_unitario float, dai_unitario float, factura varchar(255), destino varchar(255), empresa_transporte varchar(255), bodega_salida varchar(255), licencia_piloto varchar(255), nombre_verificador varchar(255), dpi varchar(255), parciales integer);
+CREATE INDEX detalles_inventario_id on detalles (inventario_id);
+CREATE INDEX detalles_orden_ml on detalles (orden_ml);
+CREATE INDEX idx_kardex_inventarios_cliente_ingreso
+ON inventarios (cliente_id, ingreso);
+CREATE INDEX idx_kardex_detalles_inventario_fecha
+ON detalles (inventario_id, fecha);
+CREATE INDEX idx_ocupacion_inventarios_ingreso
+ON inventarios (ingreso);
+CREATE INDEX idx_ocupacion_inventarios_cliente_bodega_ingreso
+ON inventarios (cliente_id, bodega, ingreso);
+CREATE INDEX idx_hr01_inventarios_ingreso
+ON inventarios (ingreso);
+CREATE INDEX idx_hr01_inventarios_poliza_ingreso
+ON inventarios (poliza, ingreso);
+CREATE INDEX idx_hr01_inventarios_bodega_ingreso
+ON inventarios (bodega, ingreso);
+CREATE INDEX idx_hr01_inventarios_cliente_bodega_ingreso
+ON inventarios (cliente_id, bodega, ingreso);
+CREATE INDEX idx_hr01_inventarios_cliente_poliza_ingreso
+ON inventarios (cliente_id, poliza, ingreso);
+sqlite> 
+
+
+
+

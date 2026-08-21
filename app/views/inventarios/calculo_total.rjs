@@ -1,0 +1,2 @@
+page << "document.forms[0].inventario_peso_total.value=document.forms[0].inventario_peso_unitario.value*document.forms[0].inventario_unidades.value"
+

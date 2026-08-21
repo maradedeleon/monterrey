@@ -1,0 +1,63 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+#cuadro {
+width: 100%;
+height: 100%;
+border-collapse:collapse;
+border-style:solid;
+border-color:#000000;
+
+}
+
+#borde{
+border-color:#ccc;
+border: solid;
+border: 1;
+height: 25px;
+}
+
+#bordetit{
+border-color:#ccc;
+border: solid;
+background-color:#CCCCCC;
+height: 25px;
+}
+.style5 {font-size: 18px; font-family: Arial, Helvetica, sans-serif; font-weight: bold; }
+
+#tabla{
+
+ border: 1px;
+ border-width:thin;
+ padding:0;
+ border-collapse:collapse;
+ border-spacing:0;
+}
+
+.style10 {font-family: Arial, Helvetica, sans-serif; font-size: 10px; }
+
+#bordetd{
+border-left-color: #000;
+border-right-color: #000;
+background-image: url(../images/linea.png);
+height: 30px;
+border-left:solid;
+border-right:solid;
+}
+
+#firma{
+
+height: 25px;
+border-bottom:solid;
+}
+
+#bordetdf{
+border-left-color: #000;
+border-right-color: #000;
+border-bottom-color: #000;
+height: 25px;
+border-left:solid;
+border-right:solid;
+border-bottom:solid;
+}

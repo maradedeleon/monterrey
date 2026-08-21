@@ -1,0 +1,55 @@
+<h1>Inventarios de <%= @inventarios.first.cliente.nombre rescue nil%></h1>
+
+<% form_tag :controller=>"inventarios", :action=>'buscar_cliente' do %>
+Clientes <%= collection_select(:cliente,:id, Cliente.nombres_ordenados,:id, :nombre, {:include_blank => "Seleccione cliente"}) %>
+<%= submit_tag "Buscar" %>
+<% end %>
+
+<% form_for(@inventario) do |f| %> 
+
+	<%= f.error_messages %>	
+	<% @inventario=@cliente.inventarios.new %>
+	<%= render :partial=>"edit" %>
+<% end %>
+
+<table border="1" width="95%" style="font-size: 12px">
+ <tr align="center"><th colspan="3" id="titu">P&oacute;liza</th><th colspan="11" id="titu">Producto</th></tr>
+  <tr align="center">
+       <th>Fecha</th>
+  	<th>P&oacute;liza</th>
+	<th>Registro</th>
+	<th>Producto</th>
+	<th>Presentaci&oacute;n</th>
+	<th>Cantidad de Producto</th>
+	<th>Peso Unitario</th>
+    <th>C&oacute;digo de Producto</th>
+	 <th>Valor CIF</th>
+	 <th>Lote</th>
+	 <th>Vencimiento</th>
+ 	 <th>Peso Total</th>
+	 <th></th>
+  </tr>
+ <% @cliente.inventarios.each do |inventario| %> 
+ 	<tr align="center"> 
+
+		<td><%= fesp inventario.ingreso %></td>
+	  	<td><%=link_to inventario.poliza,edit_inventario_path(inventario) %></td>
+	  	<td><%=h inventario.registro %></td>
+	  	<td><%=h inventario.descripcion %></td>
+	  	<td><%=h inventario.presentacion %></td>
+	  	<td><%=h inventario.unidades %></td>
+	  	<td><%=h inventario.tarimas %></td>
+	  	<td><%=h inventario.peso_unitario %></td>
+	  	<td><%=h inventario.codigo_producto %></td>
+	  	<td><%=h inventario.valor_cif %></td>
+		<td><%=h inventario.lotes %></td>
+	  	<td><%=fesp inventario.fecha_vencimiento %></td>
+     	<td><%=h inventario.peso_total rescue nil%></td>
+		<td><%= link_to image_tag("x.png"), inventario, :confirm => 'Está seguro de eliminarlo?', :method => :delete %></td>
+	</tr>
+
+<% end %>
+</table>
+
+
+<%= link_to 'Agregar Registro', new_inventario_path %>

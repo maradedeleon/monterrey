@@ -1,0 +1,5 @@
+page << "document.forms[1].detalle_peso_total.value=document.forms[1].detalle_peso_unitario.value*document.forms[1].detalle_unidades.value"
+page << "document.forms[1].detalle_cif_total.value=document.forms[1].detalle_valor_cif.value*document.forms[1].detalle_unidades.value"
+page << "document.forms[1].detalle_dai_total.value=document.forms[1].detalle_dai_unitario.value*document.forms[1].detalle_unidades.value"
+page << "document.forms[1].detalle_iva_total.value=document.forms[1].detalle_iva_unitario.value*document.forms[1].detalle_unidades.value"
+flash[:viene]="orden"

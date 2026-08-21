@@ -1,0 +1,20 @@
+<h1>Bodegas</h1>
+
+<table>
+  <tr>
+    <th>Nombre</th>
+    <th>Descripcion</th>
+  </tr>
+
+<% @bodegas.each do |bodega| %>
+  <tr>
+	<td><%= link_to bodega.nombre, edit_bodega_path(bodega) %></td>
+    <td><%=h bodega.descripcion %></td>
+    <td><%= link_to image_tag("x.png"), bodega, :confirm => 'Está seguro de eliminarla?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'Agregar Bodega', new_bodega_path %>

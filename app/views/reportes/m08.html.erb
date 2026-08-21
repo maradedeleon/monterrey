@@ -1,0 +1,87 @@
+
+<center>
+<table>
+<tr><td></td>
+<td align="Center">
+
+  <h1>Toma de Inventarios <%=fesp Date.current %></h1>
+  <h1>Monterrey Logistics de Guatemala, S.A.</h1>
+  <% if @cliente_id!="" %>
+	<h2>CLIENTE: <%= @inventarios.first.cliente.nombre rescue nil %></h2>
+  <% end %>
+ 
+  <% if @bodega_id!="" %>
+	<h2>BODEGA: <%= @inventarios.first.bodega_texto rescue nil %></h2>
+  <% end %>
+<% a=0 %>
+  </td>
+</tr>
+<tr><td colspan="2">
+ <table id="tabrepo">
+  <tr>
+    <td> </td>
+<% if @cliente_id=="" %>
+	<th>Cliente</th>
+<% end %>
+
+<% if @bodega_id=="" %>
+	<th>Bodega</th>
+<% end %>
+
+        <th>Descripción</th>
+   	<th>Fecha de Ingreso</th>
+	<th>Documento de Ingreso</th>
+	<th>Unidades</th>
+	<th>Tarimas</th>
+	<th>Almac&eacute;n</th>
+	<th>Ubicaci&oacute;n</th>
+
+
+  </tr>
+  
+ <% poliza_inventario = @inventarios.group_by{|i| i.poliza}%>
+  <% poliza_inventario.each do |poliza, inventarios| %>
+
+ <tr>
+	<td colspan="<%= @columnas+1 %>" ></td>
+	<th align="right"><%= poliza%></th>
+</tr>
+  <% for inventario in inventarios %>
+    <tr>
+	<td><%= a=a+1 %></td>
+	
+<% if @cliente_id=="" %>
+	<td><%= inventario.cliente.nombre rescue " "%></td>
+<% end %>
+
+<% if @bodega_id=="" %>
+    <td><%= inventario.bodega_texto rescue " "%></td>
+<% end %>
+
+	<td><%= inventario.descripcion rescue " "%></td>
+ 	<td align="center"><%= fesp inventario.ingreso  rescue " "%></td>
+	<td><%= inventario.documentor rescue " "%></td>
+	<td align="right">_________________</td>
+	<td align="right">_________________</td>
+	<td><%= inventario.almacen.nombre rescue " "%></td>
+	<td align="right"><%= inventario.posicion rescue " "%></td>
+</tr>
+
+
+
+
+    
+   
+<% end %>  
+ 
+  <% end %>  <!-- fin del each -->
+
+ 
+  </table> 
+</td></tr>
+
+
+
+  
+  </table>
+  </center>

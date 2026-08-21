@@ -1,0 +1,19 @@
+# Read about fixtures at http://ar.rubyonrails.org/classes/Fixtures.html
+
+one:
+  fecha: 2010-12-15
+  inventario_id: 1
+  unidades: 1
+  saldo_unidades: 1
+  tarimas: 1
+  saldo_tarimas: 1
+  documento: MyString
+
+two:
+  fecha: 2010-12-15
+  inventario_id: 1
+  unidades: 1
+  saldo_unidades: 1
+  tarimas: 1
+  saldo_tarimas: 1
+  documento: MyString

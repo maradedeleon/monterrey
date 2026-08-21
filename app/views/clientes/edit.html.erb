@@ -1,0 +1,77 @@
+<h1>Cliente</h1>
+
+<table>
+
+<% form_for(@cliente) do |f| %>
+
+  <%= f.error_messages %>
+<tr>
+	<th> <%= f.label :nombre %></th>
+	<th><%= f.label :direccion %></th>
+	<th><%= f.label :telefono %></th>
+	<th><%= f.label :division %></th>
+</tr>
+<tr>
+	<td><%= f.text_field :nombre %></td>
+	<td><%= f.text_area :direccion, :rows=>5,:cols=>15 %></td>
+	<td><%= f.text_area :telefono, :rows=>5,:cols=>15 %></td>
+	<td><%= f.text_field :division,:size=>10 %></td>
+</tr>
+
+  <Tr>
+    <th>Bodega Fiscal <%= f.select :fiscal, @cliente.fiscal_hash %></th>
+    <th>Utiliza Catálogo <%= f.select :catalogo, @cliente.catalogo_hash %></th>
+    <th>Activo <%= f.select :activo, @cliente.activo_hash %></th>
+    <th>Incluido en Reportes <%= f.select :reportes, @cliente.reportes_hash %></th>
+ </tr>
+ 
+</table>
+<br>
+    <%= f.submit 'Actualizar' %>
+  </p>
+<% end %>
+
+<table>
+<tr>
+	<th colspan="5" id="titu">Cont&aacute;ctos</th>
+</tr>
+  <tr>
+    <th>Nombre</th>
+    <th>Puesto</th>
+    <th>Email</th>
+    <th>Telefono</th>
+	<td></td>
+  </tr>
+
+<% @cliente.contactos.each do |contacto| %>
+ 
+  <tr>
+    <td><%= link_to contacto.nombre, edit_contacto_path(contacto)%></td>
+    <td><%=h contacto.puesto %></td>
+    <td><%=h contacto.email %></td>
+    <td><%=h contacto.telefono %></td>
+
+    <td><%= link_to image_tag("x.png"), contacto, :confirm => 'Est&aacute; seguro de eliminarlo?', :method => :delete %></td>
+  </tr>
+<% end %>
+
+
+<% form_for(@cliente.contactos.new) do |f| %>
+  <%= f.error_messages %>
+<tr>
+	<%= f.hidden_field :cliente_id %>
+	<td><%= f.text_field :nombre, :tabindex => "1" %></td>
+	<td><%= f.text_field :puesto, :tabindex => "2",:size=>15 %></td>
+	<td><%= f.text_field :email, :tabindex => "3" %></td>
+	<td><%= f.text_field :telefono, :tabindex => "4",:size=>25 %></td>
+	<td><%= f.submit 'Grabar', :tabindex => "5" %></td>
+  </tr>
+  </table>
+<% end %>
+
+
+<br />
+
+
+
+<%= link_to 'Regresar', clientes_path %>

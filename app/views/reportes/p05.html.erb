@@ -1,0 +1,21 @@
+<div id="fondrepo">
+<br />
+<br />
+<br />
+<br />
+<br />
+<center>
+<table>
+
+<tr><td align="center"><h3>Impresi&oacute;n de Orden (p05)</h3><br/>
+<% form_tag :action=>'r05' do %>
+Orden ml: <%= text_field :forma, :orden, :value=>@orden, :size=>8 %>
+ <%= submit_tag "->" %>
+</td></tr><tr>
+<td>Con Formato<%= check_box :forma, :formato %></td></tr>
+<% end %>
+
+</table>
+</center>
+</div>
+

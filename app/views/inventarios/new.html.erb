@@ -1,0 +1,10 @@
+<h1>Añadiendo Registro</h1>
+<% form_for(@inventario,:method=>"post") do |f| %>
+<% flash[:viene]="poliza"%>
+  <%= render :partial=>"edit1" ,:locals=>{:f=>f} %>
+  <p>
+    <%= f.submit 'Añadir Registro' %>
+ </p>
+<% end %>
+ <%= render :partial=>"poliza" if @inventarios%>
+

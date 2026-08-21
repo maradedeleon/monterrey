@@ -1,0 +1,101 @@
+<h1>Producto</h1>
+
+<% form_for(@producto) do |f| %>
+  <%= f.error_messages %>
+  <table>
+  <tr>
+    <th>
+        <%= f.label :cliente %>
+    </th>
+  </tr>
+   <tr>
+     <td>
+     <%= collection_select(:producto, :cliente_id, Cliente.nombres_ordenados,:id, :nombre) if session[:usuario].cliente_id.nil? %>
+     <% if !session[:usuario].cliente_id.nil? %>
+          <%= session[:usuario].cliente.nombre %>
+          <%= f.hidden_field :cliente_id, :value => session[:usuario].cliente_id %>      
+     <% end %>
+    </td>
+  </tr>
+  </table>
+  <table>
+    <tr>
+      <th>
+          <%= f.label :codigo %>
+      </th>
+      <th>
+           <%= f.label :marca %>
+      </th>
+      <th>
+          <%= f.label :origen %>
+      </th>
+      <th>
+          <%= f.label :cluster %>
+      </th>
+    </tr>
+    <tr>
+        <td>
+            <%= f.text_field :codigo %>      
+        </td>
+        <td>
+            <%= f.text_field :marca %>
+        </td>
+        <td>
+           <%= f.text_field :origen %>
+        </td>
+        <td>
+            <%= f.text_field :cluster %>   
+        </td>
+    </tr>
+ 
+    <tr>
+      
+      <th>
+           <%= f.label :segmento %>
+      </th>
+      <th colspan=3>
+          <%= f.label :descripcion %>
+      </th>
+    </tr>
+    <tr>
+        
+        <td>
+            <%= f.text_field :segmento %>
+        </td>
+        <td colspan=3 align="center">
+           <%= f.text_field :descripcion, :size=> 95 %>
+    
+        </td>
+    </tr>
+     <tr>
+      <th>
+          Edad de Vida
+      </th>
+      <th>
+            <%= f.label :factor %>
+      </th>
+      <th>
+           <%= f.label :unidad_medida %>
+      </th>
+      <th rowspan="2">
+          <%= f.submit 'Grabar' %>
+      </th>
+    </tr>
+    <tr>
+        <td>
+            <%= f.text_field :edad_vida %>    
+        </td>
+        <td>
+           <%= f.text_field :factor %>
+        </td>
+        <td>
+           <%= f.text_field :unidad_medida %>
+        </td>
+        
+    </tr>
+  </table>
+
+<% end %>
+<Br>
+
+<%= link_to 'Regresar', productos_path %>

@@ -1,0 +1,54 @@
+<body  bgcolor="#062553">
+
+<div id="pagina">
+    <div id="menu">
+    <table border="0" width="100%">
+    <tr>
+    <td width="276"><a href="http://216.98.10.224:3000" target="_blank"><img src="/images/logofo.png"/></a>
+    </td>
+    <td valign="bottom" align="left">
+ 
+    </tr>
+    </table>
+    
+   
+
+    
+    </div>
+    </div>
+    <div id="contenidousu">
+	<div id="aplicacionusu"><center>
+<% form_tag :controller=>"usuarios", :action=>'verificar_clave' do %>
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" id="tabusu">
+	  <tr height="180">
+	    <td></td>
+	    <td align="center"  background="/images/fondousu.png" width="372px" style="background-repeat : no-repeat; background-position:center; ">
+	     <table  >
+      <tr align="left">
+        <td align="left">Usuario</td>
+        <td><%= text_field_tag  :login%></td>
+      </tr>
+      <tr align="left">
+        <td align="left">Clave</td>
+        <td><%= password_field_tag :password%></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td><label>
+          <%= submit_tag 'Ingresar' %>
+        </label></td>
+      </tr>
+    </table>
+
+    <td></td>
+  </tr>
+ 
+</table>
+<% end %><br /><br /><br />
+ <img src="images/aplicacion.png"  /></center>
+    </div>
+    </div>
+   
+
+</body>
+

@@ -1,0 +1,2 @@
+page << "document.forms[1].inventario_cif_total.value=document.forms[1].inventario_valor_cif.value*document.forms[1].inventario_unidades.value"
+flash[:viene]="orden"

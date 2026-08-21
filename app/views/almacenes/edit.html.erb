@@ -1,0 +1,16 @@
+<h1>Almac&eacute;n</h1>
+
+<% form_for(@almacen) do |f| %>
+  <%= f.error_messages %>
+ <p>
+    <%= f.label :nombre %><br />
+    <%= f.text_field :nombre %>
+  </p>
+  <p>
+    <%= f.label :descripcion %><br />
+    <%= f.text_field :descripcion %>
+  </p>
+    <%= f.submit 'Actualizar' %>
+  </p>
+<% end %>
+

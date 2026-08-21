@@ -1,0 +1,6 @@
+<% form_tag :controller=>"inventarios", :action=>'buscar' do %>
+Clientes <%= collection_select(:cliente,:id, Cliente.nombres_ordenados,:id, :nombre, {:include_blank => "Seleccione cliente"}) %>
+Ingreso <%= radio_button :transaccion,:tipo, 1%>
+Egreso <%= radio_button :transaccion,:tipo, 2 %>
+<%= submit_tag "Buscar" %>
+<% end %>

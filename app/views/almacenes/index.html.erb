@@ -1,0 +1,21 @@
+<h1>Almacenes (Bodegas)</h1>
+
+<table>
+  <tr>  
+    <th>Nombre</th>
+    <th>Descripci&oacute;n</th>
+  </tr>
+
+<% @almacenes.each do |almacen| %>
+  <tr>
+  <td><%= link_to almacen.nombre, edit_almacen_path(almacen) %></td>
+     <td><%=h almacen.descripcion %></td>
+    <td><%= link_to image_tag("x.png"), almacen, :confirm => 'Está seguro de eliminarlo?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'Agregar Almac&eacute;n', new_almacen_path %>
+

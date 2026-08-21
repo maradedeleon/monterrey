@@ -1,0 +1,18 @@
+<p>
+  <b>Nombre:</b>
+  <%=h @vendedor.nombre %>
+</p>
+
+<p>
+  <b>Telefono:</b>
+  <%=h @vendedor.telefono %>
+</p>
+
+<p>
+  <b>Email:</b>
+  <%=h @vendedor.email %>
+</p>
+
+
+<%= link_to 'Edit', edit_vendedor_path(@vendedor) %> |
+<%= link_to 'Back', vendedors_path %>

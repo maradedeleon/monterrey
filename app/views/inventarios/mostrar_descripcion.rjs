@@ -1,0 +1,3 @@
+@producto=Producto.find(this.value)
+page << "document.forms[0].inventario_codigo.value=45454"
+

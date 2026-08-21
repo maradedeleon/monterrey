@@ -1,0 +1,26 @@
+<h1>Bitácora</h1>
+
+<table border>
+  <tr>
+    <th>Id.</th>
+    <th>Fecha y Hora</th>
+    <th>Usuario</th>
+    <th>IP</th>
+    <th>Controlador<br>Seleccionado</th>
+    <th>Accion<br>Realizada</th>
+
+  </tr>
+
+<% @bitacoras.each do |bitacora| %>
+  <tr>
+      <td><%=h bitacora.id %></td>
+    <td><%=fhesp bitacora.created_at %></td>
+    <td><%=h bitacora.usuario.usu rescue nil %></td>
+    <td><%=h bitacora.ip %></td>
+    <td><%=h bitacora.controlador %></td>
+    <td><div title="<%=h bitacora.parametros %>"><%=h bitacora.accion %></div></td>
+
+
+  </tr>
+<% end %>
+</table>

@@ -1,0 +1,108 @@
+<p>
+  <b>Cliente:</b>
+  <%=h @inventario.cliente_id %>
+</p>
+
+<p>
+  <b>Descripcion:</b>
+  <%=h @inventario.descripcion %>
+</p>
+
+<p>
+  <b>No pedido:</b>
+  <%=h @inventario.no_pedido %>
+</p>
+
+<p>
+  <b>Factura:</b>
+  <%=h @inventario.factura %>
+</p>
+
+<p>
+  <b>Ingreso:</b>
+  <%=h @inventario.ingreso %>
+</p>
+
+<p>
+  <b>Poliza:</b>
+  <%=h @inventario.poliza %>
+</p>
+
+<p>
+  <b>Orden ml:</b>
+  <%=h @inventario.orden_ml %>
+</p>
+
+<p>
+  <b>Unidades:</b>
+  <%=h @inventario.unidades %>
+</p>
+
+<p>
+  <b>Tarimas:</b>
+  <%=h @inventario.tarimas %>
+</p>
+
+<p>
+  <b>Lotes:</b>
+  <%=h @inventario.lotes %>
+</p>
+
+<p>
+  <b>Peso total:</b>
+  <%=h @inventario.peso_total rescue nil%>
+</p>
+
+<p>
+  <b>Observ:</b>
+  <%=h @inventario.observ %>
+</p>
+
+<p>
+  <b>Poliza salida:</b>
+  <%=h @inventario.poliza_salida %>
+</p>
+
+<p>
+  <b>Fecha salida:</b>
+  <%=h @inventario.fecha_salida %>
+</p>
+
+<p>
+  <b>Posicion:</b>
+  <%=h @inventario.posicion %>
+</p>
+
+<p>
+  <b>Fecha vencimiento:</b>
+  <%=h @inventario.fecha_vencimiento %>
+</p>
+
+<p>
+  <b>Bodega:</b>
+  <%=h @inventario.bodega_id %>
+</p>
+
+<p>
+  <b>Saldo unidades:</b>
+  <%=h @inventario.saldo_unidades %>
+</p>
+
+<p>
+  <b>Saldo tarimas:</b>
+  <%=h @inventario.saldo_tarimas %>
+</p>
+
+<p>
+  <b>Fecha saldo:</b>
+  <%=h @inventario.fecha_saldo %>
+</p>
+
+<p>
+  <b>Danos:</b>
+  <%=h @inventario.danos %>
+</p>
+
+
+<%= link_to 'Edit', edit_inventario_path(@inventario) %> |
+<%= link_to 'Back', inventarios_path %>

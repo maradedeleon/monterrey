@@ -1,0 +1,46 @@
+<div id="fondrepo">
+<br />
+<br />
+<br />
+
+<center>
+<table>
+<tr><td align="center" colspan="2"><h3>Reporte de Daños (p07)</h3></td></tr>
+<% form_tag :action=>'r07' do %>
+<tr><td>Cliente </td>
+	<td><%= session[:usuario].cliente.nombre if session[:usuario].cliente_id.to_i>0 %>
+	<%= collection_select(:cliente,:id,
+               Cliente.nombres_ordenados,
+                                  :id,
+                                  :nombre,
+                                  {:include_blank => 'Todos'},
+                                  {:onChange => remote_function(:url =>{:action => "colocar_productos" },:with => "'cliente=' + this.value")}) if session[:usuario].cliente_id.to_i==0 %></td>
+</tr>
+
+<tr><td>Producto</td>
+
+	<td>
+	  <% if session[:usuario].cliente_id.to_i>0 %>
+
+		<%= select(:inventario, :descripcion, Cliente.find(session[:usuario].cliente_id).inventarios.collect(&:descripcion_up).uniq.sort,  {:include_blank => 'Todos'})%>
+	<% else %>
+		<div id="seleccion_producto">
+		<%= collection_select(:inventario, :descripcion, Inventario.productos_unicos, :descripcion, :descripcion, {:include_blank => 'Todos'})%>
+		</div>
+	<%end%>
+
+</td>
+  </tr><tr align="center"><td colspan="2">
+
+  <%= image_tag('print.png') %> <%= radio_button :formato,:dato,0,:checked=>true%>
+  <%= image_tag('excel.png') %> <%= radio_button :formato,:dato,1%><%= submit_tag "->" %>
+ 
+<% end %></td></tr>
+
+
+</table>
+</td>
+</tr>
+</table>
+</center>
+</div>

@@ -1,0 +1,171 @@
+
+  <%= f.error_messages %>
+    <%= f.hidden_field :cliente_id %>
+  <%= f.hidden_field :ingreso %>
+<%= link_to "Cambiar Ubicación",:controller=>"inventarios", :action=>"cambiar_ubicacion",:id=>@inventario.id if session[:usuario].permiso==0 %>
+<h1><%= link_to @inventario.poliza,:controller=>"inventarios",:action=>"buscar_por_poliza",:id=>@inventario.poliza if @inventario.poliza!=nil rescue nil%></h1>
+
+<h1><%= link_to @inventario.cliente.nombre,@inventario.cliente rescue nil%> <%= fespl @inventario.ingreso rescue nil%></h1>
+  <%= f.text_field :cliente_id, :size=>2, :disabled => true   %>
+
+  
+<div id="tabla">
+
+<table>
+<tr>
+<td align="left">
+
+
+
+<table border="1" border="95%">
+<tr>
+<th colspan="4" id="titu">Piloto</th>
+</tr>
+<tr>
+  <th>Nombre Piloto</th>
+  <th>Placas Veh&iacute;culo</th>
+  <th>Placas TC</th>
+  <th>Tipo Transporte</th>
+
+</tr>
+<tr>
+    <td><%= f.text_field :piloto, :size=>25 %></td>
+    <td><%= f.text_field :placas_vehiculo, :size=>9 %></td>
+    <td><%= f.text_field :placas_tc, :size=>9 %></td>
+    <td><%= f.select :tipo_transporte, @inventario.tipo_transporte_hash %></td>
+	
+</tr>
+</table>
+
+
+</td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+
+<td align="right">
+<table border="1">
+<tr>
+<th colspan="3" id="titu">P&oacute;liza</th>
+</tr>
+<tr>
+  <th> No. P&oacute;liza</th>
+<th>Contenedor</th>
+<th>Cantidad de Contenedores</th>
+</tr>
+<tr align="center">
+    <td><%= f.text_field :poliza, :size=>15 %></td>
+	<td><%= f.text_field :contenedor, :size=>12 %></td>
+    <td><%= f.text_field :cant_contenedores, :size=>12 %></td>
+</tr>
+</table>
+
+
+</td>
+</tr>
+</table>
+
+<br>
+<table border="1">
+<tr>
+<th colspan="13" align="center" id="titu">Ingreso</th>
+</tr>
+<tr>
+  <th>Bodega</th>
+ 
+  <th>Orden ML</th>
+  <th>No. Pedido</th>
+  <th>Factura</th>
+  <th>Orden de Compra</th>
+  <th>Observ.</th>
+  <th>Cuadrilla</th>
+  <th>Hora de Salida</th>
+  <th>Almacen</th>
+  <th>Ubicacion</th>
+  <th>Marchamo SAT</th>
+  <th>Divisi&oacute;n</th>
+  <th>Tipo de Cobro</th>
+</tr>
+<tr>
+    <td> <%= f.select :bodega, @inventario.bodega_hash if (@inventario.cliente.fiscal rescue 1)==1 %>
+         <%= f.select :bodega, Inventario.bodega1_hash, :selected=> 5 if (@inventario.cliente.fiscal rescue 1)==0 %>
+    </td>
+    <td><%= f.text_field :orden_ml, :size=>10 %></td>
+    <td><%= f.text_field :no_pedido, :size=>10 %></td>
+    <td><%= f.text_field :factura, :size=>10 %></td>
+    <td><%= f.text_field :orden_compra, :size=>13 %></td>
+    <td><%= f.text_area :observ, :cols=>15,:rows=>2 %></td>
+    <td align="center"><%= f.check_box :cuadrilla %></td>
+    <td><%= f.time_select :hora rescue nil %></td>
+    <td align="center"><%= f.collection_select :almacen_id, Almacen.all, :id, :nombre %></td>
+    <td><%= f.text_field :posicion, :size=>8 %><br/></td>
+    <td><%= f.text_field :marchamo_sat, :size=>11 %></td>
+    <td><%= f.text_field :division, :size=>10 %></td>
+    <td><%= f.text_field :tipocobro, :size=>10 %></td>
+</tr>
+</table>
+
+
+
+<br>
+
+
+ <table border="1" width="95%">
+ <tr align="center"><th colspan="8" id="titu">Producto</th></tr>
+  <tr align="center">
+	<th>Producto</th>
+	<th>Presentaci&oacute;n</th>
+	<th>Cantidad de Producto</th>
+	<th>Cantidad Tarimas</th>
+	<th>Peso Unitario</th>
+	<th>Peso Total</th>
+    <th>C&oacute;digo de Producto</th>
+	 <th>Valor CIF</th>
+  </tr>
+  
+<tr align="center"> 
+  <td>
+   
+   <%= collection_select(:inventario,:producto_id,
+                                  @productos,
+                                  :id,
+                                  :codigoproducto,
+                                  {:include_blank => ''},
+                                  {:onChange => remote_function(:url =>{:action => "mostrar_descripcion" },:with => "'producto=' + this.value")}) if @catalogo==1  %>
+    <div id="descrip">
+      <%= f.text_field :descripcion, :size=>30 %>
+    </div> 
+  </td>
+  <td><%= f.text_field :presentacion, :size=>13 %></td>
+  <td><%= f.text_field :unidades, :size=>7, :disabled => true %>&nbsp;&nbsp;&nbsp;<%=h @inventario.saldo_unidades if !@inventario.saldo_unidades.nil? %></td>
+  <td><%= f.text_field :tarimas, :size=>7, :disabled => true %>&nbsp;&nbsp;&nbsp;<%=h @inventario.saldo_tarimas if !@inventario.saldo_tarimas.nil? %></td>
+  <td><%= f.text_field :peso_unitario, :size=>13, :onblur=>remote_function(:url => {:controller=>'inventarios', :action => 'calculo_total'}, :with => 'Form.Element.serialize(this)') %></td>
+  <td><%= f.text_field :peso_total, :size=>13  %></td>
+  <td> <div id="codigopr"><%= f.text_field :codigo_producto, :size=>13  %> </div></td>
+  <td><%= f.text_field :valor_cif, :size=>13  %></td>
+</tr>
+</table>
+
+<table border="1" width="95%">
+  <tr align="center">
+	<th>Lote</th>
+	<th>Fecha de Vencimiento</th>
+	<th>Status</th>
+	<th>Espesor</th>
+	<th>Dureza</th>
+	<th>No. Serie</th>
+	<th>No. Modelo</th>
+	<th>Metros Cuadrados</th>
+  </tr>
+  
+<tr align="center"> 
+  <td><%= f.text_field :lotes, :size=>15  %></td>
+  <td><%= f.date_select :fecha_vencimiento  %></td>
+  <td><%= f.select :status, hord(@inventario.status_hash), :html=>{:value=>1} %></td>
+  <td><%= f.text_field :espesor, :size=>10  %></td>
+  <td><%= f.text_field :dureza, :size=>10  %></td>
+  <td><%= f.text_field :no_serie, :size=>10  %></td>
+  <td><%= f.text_field :no_modelo, :size=>10  %></td>
+  <td><%= f.text_field :metros_cuadrados, :size=>10, :disabled => true  %>&nbsp;&nbsp;&nbsp;<%=h @inventario.saldo_metros_cuadrados if !@inventario.saldo_metros_cuadrados.nil? %></td>
+</tr>
+</table>
+  </div>
+

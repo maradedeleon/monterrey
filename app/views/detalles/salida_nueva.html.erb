@@ -1,0 +1,294 @@
+<h1>Orden de Salida</h1>
+<% flash[:viene]="orden"%>
+<center>
+<% form_tag :controller=>"detalles", :action=>'busca_ordend' do %>		 
+		Orden No. <%= text_field_tag :orden,@orden,:size=>10 %>
+<table>
+	<tr>
+		<td>Cliente </td><td colspan="2"><%= collection_select(:cliente, :id, Cliente.nombres_ordenados,:id, :nombre, :selected => @clienteid_orden.to_i)  if session[:usuario].cliente_id.to_i==0 %>
+		<%= collection_select(:cliente, :id, @clientes,:id, :nombre, :selected => @clientes.id.to_i)  if session[:usuario].cliente_id.to_i>1 %></td>
+	</tr>
+	<tr>
+		<td>Bodega</td><td><%= select :bodega, :id, Inventario.bodega_hash.sort, {:prompt=>"Todas"}, :selected=> @bodega_orden.to_i %></td><td align="right"><%= submit_tag "Buscar" %></td>
+	</tr>
+	
+</table>
+<% end %>
+<center>
+<% if flash[:viene]=="orden" and @otro==1 %> 
+<h1>Número de Orden ya utilizado en otra empresa </h1>
+<% end %>
+<% if flash[:viene]=="orden" and @otro==2 %> 
+<h1>Número de Orden ya utilizado en un ingreso </h1>
+<% end %>
+<% if flash[:viene]=="orden" and @otro==0 %>
+
+<% if @mostrar==1 %>
+<% form_for(@detalle,:method=>"post") do |f| %>
+ <%= f.error_messages %>
+<% flash[:viene]="orden"%>
+<br>
+<br>
+
+<table  bgcolor="#26306d">
+
+<tr>
+
+	<th colspan="5">Orden de Salida</th> 
+	<td width="35"></td>
+	<th colspan="2">Datos del Transportista</th>
+
+</tr>
+
+<tr>
+	<th align="left">No.</th>
+	<td colspan="4"><%= f.text_field :orden_ml, :size=>10 %></td>
+	
+	<td></td>
+	
+	<th align="left">Nombre del Piloto</th>
+	<td><%= f.text_field :piloto, :size=>25 %></td>
+</tr>
+
+<tr>
+	<th align="left">Bodega</th>
+    <td colspan="4"><%= bodega_nombre @bodega_orden rescue "Error"%>
+		<%# @detalle.inventario.bodega_texto rescue "" %></td>
+    
+    <td></td>
+    
+    <th align="left">Tipo de Transporte</th>
+    <td><%= f.select :tipo_transporte, @detalle.tipo_transporte_hash.sort %></td>
+</tr>
+<tr>
+	<th align="left">Fecha</th>
+    <td colspan="4"><b><%= fespl Date.current rescue nil%></b></td>
+    
+    <td></td>
+    
+    <td colspan="2">
+
+      <table width="100%">
+         <tr>
+            <th width="50%">Placas</th>            <th>Placas TC</th>
+         </tr>
+         
+      </table>
+
+    </td>	
+</tr>
+<tr>
+   <th align="left">Cliente</th>
+   <td colspan="4"><%= @cliente_orden.nombre rescue ""%><%= @detalle.inventario.cliente.nombre rescue "" %></td>
+    
+    <td></td>
+    
+   <td colspan="2">
+
+      <table width="100%">
+         
+         <tr align="center"	>
+     	         <td width="50%"><%= f.text_field :placas_vehiculo, :size=>9 %></td>   <td><%= f.text_field :placas_tc, :size=>9 %></td>
+         </tr>
+      </table>
+
+    </td>	
+   
+</tr>  	
+<tr>
+   <th align="left">División</th>
+   <td><%= @detalle.inventario.division rescue "" %></td>
+   <th width="150px"><%= "Marchamo Sat" if @bodega_orden=="4" or @bodega_orden="" %></th>
+   <td width="200px"><%= f.text_field :marchamo_sat, :size=>11 if @bodega_orden=="4" or @bodega_orden="" %></td>
+   <th>Cuadrilla <%= f.check_box :cuadrilla %></th>
+       
+    <td></td>
+    
+   <td colspan="2">
+
+      <table width="100%">
+         <tr align="center">
+            <th width="50%">Cantidad de Contenedores</th>           <th>Contenedor</th>
+         </tr>  		
+      </table>
+
+    </td>	
+</tr>
+
+<tr>
+  <th>Póliza</th>
+   <td colspan="4"> <%= collection_select :inventario, :poliza,
+                                   @cliente_orden.documentos_actualb(@bodega_orden),
+                                  :poliza,
+                                  :poliza,
+                                  {:prompt => "Seleccione Póliza", :selected => @poli},
+                                  {:onChange => remote_function(:url => {:action => "mostrar_productos"},
+                                             :with => "'poliza=' + this.value+'&cliente='+document.getElementById('cliente_id').value+'&bodega='+document.getElementById('bodega_id').value")} rescue nil if @impreso==0 %>
+                                             
+                                             
+                           ó escriba un dato para la búsqueda <%= text_field :datos, :busqueda, :size=>15, :onblur => remote_function(:url => { :action => "mostrar_productos_b" }, :with => "'busqueda=' + this.value+'&cliente='+document.getElementById('cliente_id').value+'&bodega="+@bodega_orden.to_s+"'")  %>
+                            
+                                             </td>
+       
+    <td></td>
+    
+    <td colspan="2">
+      <table width="100%">
+         <tr align="center">
+  	         <td width="50%"><%= f.text_field :cant_contenedores, :size=>9	 %></td><td><%= f.text_field :contenedor, :size=>12 %></td>
+         </tr>  		
+      </table>
+
+    </td>	
+</tr>
+</table>
+
+
+<% if @catalogo==1 %>
+<table>
+ 
+  <tr>
+      <th>Factura</th><th>Destino</th><th>Empresa Transporte</th><th>Bodega Salida</th><Th>Licencia del Piloto</Th><th>Nombre Verificador</th><th>Dpi</th>
+  </tr>
+  <tr>
+    <td><%= f.text_field :factura, :size=>15 %></td>
+    <td><%= f.text_field :destino, :size=>20 %></td>
+    <td><%= f.text_field :empresa_transporte, :size=>22 %></td>
+    <td><%= f.text_field :bodega_salida, :size=>20 %></td>
+    <td><%= f.text_field :licencia_piloto, :size=>20 %></td>
+    <td><%= f.text_field :nombre_verificador, :size=>20 %></td>
+    <td><%= f.text_field :dpi, :size=>20 %></td>
+  </tr>
+     	<td colspan="8">
+  	    
+  	   </td>   
+  	</tr>
+	</table>
+<% end %>
+<div id="producto"><%= f.collection_select :inventario_id,@poliza,:id,:descripcion_in,{:prompt => "Seleccione Póliza"}, :onchange=>remote_function(:url => {:controller=>'detalles', :action => 'mostrar_datos'},:with => "'inventario=' + this.value") rescue "" %>
+</div>
+ <%= render :partial=>"orden" if @detalles %>
+<br>	<div id="producto2"></div>	
+
+<br>	
+
+<div id="ingreso" <%= "style='display: none'" if @error!=1 %> >
+<% if @impreso==0 %>
+<table>
+  	         <tr>
+  	            <th>No. P&oacute;liza</th>
+  	            <th>Producto</th>
+            	<th>Presentaci&oacute;n</th>
+            	<th colspan="2">Cantidad de Producto</th>
+            	<th colspan="2">Cantidad Tarimas</th>
+               <th>C&oacute;digo de Producto</th>
+  	         </tr>
+  	         <tr>
+               <td align="center"><%= f.text_field :poliza, :size=>15 %></td> 
+               <td align="center"><div id="descripcion"><%= @detalle.inventario.descripcion rescue "" %></div></td>
+               <td align="center"><div id="presentacion"><%= @detalle.inventario.presentacion rescue "" %></div></td>
+															
+															
+               <td>
+																
+																	<% if @catalogo==1 %>
+																				<%= f.text_field :unidades, :size=>7, :onblur=>remote_function(:url => {:controller=>'detalles', :action => 'calculo_tarimas'},:with => "'cantidad=' + this.value+'&detalle='+document.getElementById(\'detalle_inventario_id\').value") %>
+																	<% else %>	
+																				<%= f.text_field :unidades, :size=>7,:onblur=>remote_function(:url => {:controller=>'detalles', :action => 'calculo_todo2'}, :with => 'Form.Element.serialize(this)') %>
+																	<% end %>										
+															
+															
+															</td><td><div id="unidades"><%= @detalle.inventario.saldo_unidades rescue "" %></div>
+																
+															
+															</td>
+               <td><div id="tarimapr"><%= f.text_field :tarimas, :size=>7 %></div><div id="nomparcial"><% if (( @detalle.tarimas!=@detalle.tarimas.to_i rescue false)) %>Parciales<% end %></div><div id="parcialpr"><% if ((@detalle.tarimas!=@detalle.tarimas.to_i rescue false)) %><%= check_box(:detalle, :parciales, {}, 1, 0) %><% end %></div></td><td><div id="tarimas"><%= @detalle.inventario.saldo_tarimas rescue "" %></div></td>
+               <td align="center"><div id="codigo"><%= @detalle.inventario.codigo_producto rescue "" %></div></td></td>
+  	         </tr>
+
+  	         <tr>
+            	<th>Peso Unitario</th>
+            	<th>Peso Total</th>
+            	<th>CIF Unitario</th>
+            	<th>CIF Total</th>
+					<th>DAI Unitario</th>
+            	<th>DAI Total</th>
+					<th>IVA Unitario</th>
+            	<th>IVA Total</th>
+  	         </tr>
+  	         <tr>
+					<td align="center"><div id="peso_unitario">
+						<%= text_field :detalle, :peso_unitario, :size=>13, :value=>(@detalle.inventario.peso_unitario rescue ""),:onblur=>remote_function(:url => {:controller=>'detalles', :action => 'calculo_total2'}, :with => 'Form.Element.serialize(this)') %>
+					</div></td>
+               <td><%= f.text_field :peso_total, :size=>13  %></td>
+					<td align="center"><div id="valor_cif">
+						<%= text_field :detalle, :valor_cif, :size=>13, :value=>(@detalle.inventario.valor_cif rescue ""),:onblur=>remote_function(:url => {:controller=>'detalles', :action => 'calculo_cif2'}, :with => 'Form.Element.serialize(this)') %>
+					</div></td>
+               <td><%= f.text_field :cif_total, :size=>13  %></td>
+					<td align="center"><div id="dai_unitario">
+						<%= text_field :detalle, :dai_unitario, :size=>13, :value=>(@detalle.inventario.dai_unitario rescue ""),:onblur=>remote_function(:url => {:controller=>'detalles', :action => 'calculo_dai2'}, :with => 'Form.Element.serialize(this)') %>
+					</div></td>
+               <td><%= f.text_field :dai_total, :size=>13  %></td>
+					<td align="center"><div id="iva_unitario">
+						<%= text_field :detalle, :iva_unitario, :size=>13, :value=>(@detalle.inventario.iva_unitario rescue ""),:onblur=>remote_function(:url => {:controller=>'detalles', :action => 'calculo_iva2'}, :with => 'Form.Element.serialize(this)') %>
+					</div></td>
+               <td><%= f.text_field :iva_total, :size=>13  %></td>
+
+  	         </tr>
+</table>
+<table>
+  	         <tr align="center">
+	            <th>Lote</th>
+            	<th>Fecha de Vencimiento</th>
+            	<th>Status</th>
+               <th>Espesor</th>
+               <th>Dureza</th>
+            	<th>No. Serie</th>
+            	<th>No. Modelo</th>
+            	<th>Metros Cuadrados</th>
+            </tr>
+            <tr align="center"> 
+               <td align="center"><div id="lotes"><%= @detalle.inventario.lotes rescue "" %></div></td>
+               <td align="center"><div id="vencimiento"><%=fesp @detalle.inventario.fecha_vencimiento rescue "" %></div></td>
+               <td align="center"><div id="status"><%= @detalle.inventario.status rescue "" %></div></td>
+               <td align="center"><div id="espesor"><%= @detalle.inventario.espesor rescue "" %></div></td>
+               <td align="center"><div id="dureza"><%= @detalle.inventario.dureza rescue "" %></div></td>
+               <td align="center"><div id="no_serie"><%= @detalle.inventario.no_serie rescue "" %></div></td>
+               <td align="center"><div id="no_modelo"><%= @detalle.inventario.no_modelo rescue "" %></div></td>
+               <td><%= f.text_field :metros_cuadrados, :size=>10 %></td>
+            </tr>
+             <tr><td>&nbsp;</td></tr> 
+            <tr align="center"> 
+               <th colspan="3">Observaciones</th>
+               <th>No. Pedido</th>
+               <th>Factura</th>
+               <th>Orden de Compra</th>
+               <th>Hora de Salida</th>
+               <th>Almacen</th>
+               <th>Ubicacion</th>
+            </tr>
+          
+            <tr align="center"> 
+               <td colspan="3"><%= f.text_area :observ, :cols=>60,:rows=>2 %></td>
+               <td align="center"><div id="no_pedido"><%= @detalle.inventario.no_pedido rescue "" %></div></td>
+					<td align="center"><div id="factura"><%= @detalle.inventario.factura rescue "" %></div></td>
+					<td align="center"><div id="orden_compra"><%= @detalle.inventario.orden_compra rescue "" %></div></td>
+					<td align="center"><div id="hora"><%=fhora @detalle.inventario.hora rescue "" %></div></td>
+					<td align="center"><div id="almacen_id"><%= @detalle.inventario.almacen_texto rescue "" %></div></td>
+					<td align="center"><div id="posicion"><%= @detalle.inventario.posicion rescue "" %></div></td>
+            </tr>
+  	      </table>
+ <p>
+    <%= f.submit 'Añadir Registro' %>
+ </p>
+<% end %>
+
+
+</div>
+<%= link_to image_tag("new-document.png"), :action=>"nueva_ordend" if @detalles.size>0 %>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<%= link_to image_tag("ok.png"),  :controller=>"detalles", :action=>"grabard", :orden=>@orden if @detalles.size>0 %>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<%= link_to image_tag("print-icon.png"), :controller=>"reportes", :action=>"impresion", :orden=>@orden if @detalles.size>0 %>
+<% end %>
+<% end %>
+<% end %>

@@ -1,0 +1,32 @@
+<h1>New contacto</h1>
+
+<% form_for(@contacto) do |f| %>
+  <%= f.error_messages %>
+
+  
+  <p>
+    Cliente<br />
+    <%= f.collection_select :cliente_id, Cliente.find(:all), :id, :nombre %><br />
+
+  </p>
+  <p>
+    <%= f.label :nombre %><br />
+    <%= f.text_field :nombre %>
+  </p>
+  <p>
+    <%= f.label :puesto %><br />
+    <%= f.text_field :puesto %>
+  </p>
+  <p>
+    <%= f.label :email %><br />
+    <%= f.text_field :email %>
+  </p>
+  <p>
+    <%= f.label :telefono %><br />
+    <%= f.text_field :telefono %>
+  <p>
+    <%= f.submit 'Grabar' %>
+  </p>
+<% end %>
+
+<%= link_to 'Back', contactos_path %>

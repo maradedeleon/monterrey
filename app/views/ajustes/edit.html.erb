@@ -1,0 +1,24 @@
+<h1>Editing ajuste</h1>
+
+<% form_for(@ajuste) do |f| %>
+  <%= f.error_messages %>
+
+  <p>
+    <%= f.label :inventario_id %><br />
+    <%= f.text_field :inventario_id %>
+  </p>
+  <p>
+    <%= f.label :fecha %><br />
+    <%= f.date_select :fecha %>
+  </p>
+  <p>
+    <%= f.label :tarimas %><br />
+    <%= f.text_field :tarimas %>
+  </p>
+  <p>
+    <%= f.submit 'Update' %>
+  </p>
+<% end %>
+
+<%= link_to 'Show', @ajuste %> |
+<%= link_to 'Back', ajustes_path %>

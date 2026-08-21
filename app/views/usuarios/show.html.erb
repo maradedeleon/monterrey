@@ -1,0 +1,18 @@
+<p>
+  <b>Email:</b>
+  <%=h @usuario.email %>
+</p>
+
+<p>
+  <b>Clave:</b>
+  <%=h @usuario.clave %>
+</p>
+
+<p>
+  <b>Permiso:</b>
+  <%=h @usuario.permiso %>
+</p>
+
+
+<%= link_to 'Edit', edit_usuario_path(@usuario) %> |
+<%= link_to 'Back', usuarios_path %>

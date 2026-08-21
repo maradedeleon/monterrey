@@ -1,0 +1,29 @@
+<h1>Cont&aacute;ctos</h1>
+
+<table style="font-size: 12px">
+  <tr>
+    <th>Cliente</th>
+    <th>Cont&aacute;cto</th>
+    <th>Puesto</th>
+    <th>Email</th>
+    <th>Telefono</th>
+  </tr>
+
+<% @contactos.each do |contacto| %>
+  <tr>
+  
+    <td><%=h contacto.cliente.nombre %></td>
+    <td><%=h contacto.nombre %></td>
+    <td><%=h contacto.puesto %></td>
+    <td><%=h contacto.email %></td>
+    <td><%=h contacto.telefono %></td>
+
+    <td><%= link_to image_tag("x.png"), contacto, :confirm => 'Está seguro de eliminarlo?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<a href="/clientes">Regresar Clientes</a>
+

@@ -1,0 +1,39 @@
+<h1>Cliente</h1>
+
+<table>
+
+<% form_for(@cliente) do |f| %>
+
+  <%= f.error_messages %>
+<tr>
+	<th> <%= f.label :nombre %></th>
+	<th><%= f.label :direccion %></th>
+	<th><%= f.label :telefono %></th>
+	<th><%= f.label :division %></th>
+</tr>
+<tr>
+	<td><%= f.text_field :nombre %></td>
+	<td><%= f.text_field :direccion %></td>
+	<td><%= f.text_field :telefono %></td>
+	<td><%= f.text_field :division %></td>
+</tr>
+
+  <Tr>
+    <th>Bodega Fiscal <%= f.select :fiscal, @cliente.fiscal_hash %></th>
+    <th>Utiliza Catálogo <%= f.select :catalogo, @cliente.catalogo_hash %></th>
+    <th>Activo <%= f.select :activo, @cliente.activo_hash %></th>
+    <th>Incluido en Reportes <%= f.select :reportes, @cliente.reportes_hash %></th>
+ </tr>
+ 
+</table>
+<br>
+    <%= f.submit 'Agregar' %>
+  </p>
+<% end %>
+
+
+
+<%= link_to 'Regresar', clientes_path %>
+
+
+

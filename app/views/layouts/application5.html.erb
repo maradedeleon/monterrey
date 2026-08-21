@@ -1,0 +1,230 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="/stylesheets/style.css" rel="stylesheet" type="text/css" />
+<title>Monterrey</title>
+<%= javascript_include_tag :defaults %>
+
+</head>
+
+<body  bgcolor="#062553">
+
+<div id="pagina">
+    <div id="menu">
+    <table border="0" width="100%" bgcolor="#062553">
+    <tr>
+    <td width="276"><img src="/images/logo.png" />
+    </td>
+	<td valign="center" align="left">
+    <table border="0" cellpadding="0" cellspacing="0">
+	<tr><td align="center" colspan="11">
+	<img src="/images/aplicacion2.png" />
+	</td>
+	</tr>
+    <tr>
+        <td><img src="/images/pesizq.png" width="13" height="40" /></td>
+    
+    <td background="/images/fondopes.png" width="220" align="center" id="menu1" onclick="abrir(1);"><a href="#">&nbsp;&nbsp;&nbsp;ADMINISTRACI&Oacute;N GENERAL&nbsp;&nbsp;&nbsp;</a></td>
+    <td><img src="/images/medpes.png" width="9" height="40" /></td>
+    
+     <td width="150" background="/images/fondopes.png" align="center" id="menu2" onclick="abrir(2);" ><a href="#">&nbsp;&nbsp;&nbsp;TRANSACCIONES&nbsp;&nbsp;&nbsp;</a></td>
+    <td><img src="/images/medpes.png" width="9" height="40" /></td>
+    
+    <td width="130" background="/images/fondopes.png" align="center" id="menu3" onclick="abrir(3);"><a href="#">&nbsp;&nbsp;&nbsp;REPORTES&nbsp;&nbsp;&nbsp;</a></td>
+    <td><img src="/images/medpes.png" width="9" height="40" /></td>
+    
+     <td width="130"  background="/images/fondopes.png" align="center" id="menu4" onclick="abrir(4);" ><a href="#">&nbsp;&nbsp;&nbsp;CONTROLES&nbsp;&nbsp;&nbsp;</a></td>
+    <td><img src="/images/medpes.png" width="9" height="40" /></td>
+    
+     <td  width="130" background="/images/fondopes.png" align="center" id="menu5" onclick="abrir(5);" ><a href="#">&nbsp;&nbsp;&nbsp;KARDEX&nbsp;&nbsp;&nbsp;</a></td>
+   
+    <td><img src="/images/pesder.png" width="13" height="40" /></td>
+    </tr>
+    </table>
+    </td>
+    </tr>
+	
+    </table>
+    
+     <div id="men1" style="position: absolute; z-index:1000; left: 304px; top: 100px; display: none;">
+    <table border="0" width="220" bgcolor="#5a7291">
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'"onclick="window.open('/clientes','_self')" style='cursor:pointer;'>
+    <a href="#">Creaci&oacute;n Cliente</a></td></tr>
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'"onclick="window.open('/usuarios','_self')" style='cursor:pointer;'>
+    <a href="#">Creaci&oacute;n Usuario</a></td></tr>
+	
+  
+    </table>
+   
+    </div>
+    
+        <div id="men2" style="position: absolute; z-index:0; left: 533px; top: 100px;  display: none;">
+    <table border="0" width="150" bgcolor="#5a7291">
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'" onclick="window.open('/clientes','_self')" style='cursor:pointer;'>
+    <a href="#">Por Cliente</a></td></tr>
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'"onclick="window.open('/reportes/p05','_self')" style='cursor:pointer;'>
+    <a href="#">Ordenes</a></td></tr>
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'"onclick="window.open('/clientes','_self')" style='cursor:pointer;'>
+    <a href="#">Traslados</a></td></tr>
+    
+    </table>
+    </div>
+      
+     <div id="men3" style="position: absolute; z-index:0; left: 692px; top: 100px;  display: none;">
+    <table border="0" width="130" bgcolor="#5a7291">
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'" onclick="window.open('/reportes/p01','_self')" style='cursor:pointer;'>
+    <a href="#">Ingresos D&iacute;a</a></td></tr>
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'"  onclick="window.open('/reportes/p03','_self')" style='cursor:pointer;'>
+    <a href="#">Salidas D&iacute;a</a></td></tr>
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'"  onclick="window.open('/reportes/p02','_self')" style='cursor:pointer;'>
+    <a href="#">Ingresos - Fecha</a></td></tr>
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'"  onclick="window.open('/reportes/p04','_self')" style='cursor:pointer;'>
+    <a href="#">Salidas - Fecha</a></td></tr>
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'"  onclick="window.open('/reportes/p07','_self')"  style='cursor:pointer;'>
+    <a href="#">Da&ntilde;os</a></td></tr>
+    
+    </table>
+    </div>
+
+ <div id="men4" style="position: absolute; z-index:0; left: 831px; top: 100px;  display: none;">
+    <table border="0" width="150" bgcolor="#5a7291">
+     <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'" 
+onclick="window.open('/reportes/c02','_self')"  style='cursor:pointer;'>
+    <a href="#">Inventario P&oacute;liza</a></td></tr>
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'" 
+onclick="window.open('/reportes/c03','_self')" style='cursor:pointer;'>
+    <a href="#">Inventario Producto</a></td></tr>
+   
+    </table>
+    </div>
+
+ <div id="men5" style="position: absolute; z-index:0; left:970px; top: 100px;  display: none;">
+    <table border="0" width="130" bgcolor="#5a7291">
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'"  
+onclick="window.open('/reportes/c05','_self')" style='cursor:pointer;'>
+    <a href="#">Kardex P&oacute;liza</a></td></tr>
+    <tr><td bgColor="#5a7291" onmouseover="this.bgColor='#A5D73A'" onmouseout="this.bgColor='#5a7291'" 
+onclick="window.open('/reportes/c04','_self')" style='cursor:pointer;'>
+    <a href="#">Kardex Producto</a></td></tr>
+   
+        <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"
+onclick="window.open('/reportes/kardex','_self')" style='cursor:pointer;'>
+    DESCARGAR KARDEX</td></tr>
+</table>
+    </div>
+
+
+    
+    </div>
+    </div>
+    <div id="contenido">
+	<div id="aplicacion">
+	<div align="center">
+	<br>
+			<%= yield %>
+    </div>
+    </div>
+	</div>
+   
+
+<script>
+function apagar(numero){}
+
+function abrir(numero){
+	
+	if (numero==1){
+			if (document.getElementById('men1').style.display=='none') {
+			
+			document.getElementById('men1').style.display='block';
+		    document.getElementById('men2').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('men5').style.display='none';
+			document.getElementById('menu1').background='/images/fondopeson.png';
+			document.getElementById('menu2').background='/images/fondopes.png';
+			document.getElementById('menu3').background='/images/fondopes.png';
+			document.getElementById('menu4').background='/images/fondopes.png';
+			document.getElementById('menu5').background='/images/fondopes.png';
+			
+		}else	{document.getElementById('men1').style.display='none';
+			document.getElementById('menu1').background='/images/fondopes.png';
+		}
+	}
+	
+	if (numero==2){
+		if (document.getElementById('men2').style.display=='none') {
+			document.getElementById('men2').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('men5').style.display='none';
+			document.getElementById('menu2').background='/images/fondopeson.png';
+			document.getElementById('menu1').background='/images/fondopes.png';
+			document.getElementById('menu3').background='/images/fondopes.png';
+			document.getElementById('menu4').background='/images/fondopes.png';
+			document.getElementById('menu5').background='/images/fondopes.png';
+		}else	{document.getElementById('men2').style.display='none';
+			document.getElementById('menu2').background='/images/fondopes.png';
+		}
+	}
+	
+	if (numero==3){
+		if (document.getElementById('men3').style.display=='none') {
+			document.getElementById('menu3').background='/images/fondopeson.png';
+			document.getElementById('menu2').background='/images/fondopes.png';
+			document.getElementById('menu1').background='/images/fondopes.png';
+			document.getElementById('menu4').background='/images/fondopes.png';
+			document.getElementById('menu5').background='/images/fondopes.png';
+			document.getElementById('men3').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men2').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('men5').style.display='none';
+		}else	{document.getElementById('men3').style.display='none';
+			document.getElementById('menu3').background='/images/fondopes.png';
+		}
+	}
+	
+	if (numero==4){
+		if (document.getElementById('men4').style.display=='none') {
+			document.getElementById('menu4').background='/images/fondopeson.png';
+			document.getElementById('menu2').background='/images/fondopes.png';
+			document.getElementById('menu3').background='/images/fondopes.png';
+			document.getElementById('menu1').background='/images/fondopes.png';
+			document.getElementById('menu5').background='/images/fondopes.png';
+			document.getElementById('men4').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men2').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men5').style.display='none';
+		}else	{document.getElementById('men4').style.display='none';
+			document.getElementById('menu4').background='/images/fondopes.png';
+		}
+	}
+	
+	if (numero==5){
+		if (document.getElementById('men5').style.display=='none') {
+			document.getElementById('men5').style.display='block';
+			document.getElementById('men1').style.display='none';
+			document.getElementById('men2').style.display='none';
+			document.getElementById('men3').style.display='none';
+			document.getElementById('men4').style.display='none';
+			document.getElementById('menu5').background='/images/fondopeson.png';
+			document.getElementById('menu2').background='/images/fondopes.png';
+			document.getElementById('menu3').background='/images/fondopes.png';
+			document.getElementById('menu4').background='/images/fondopes.png';
+			document.getElementById('menu1').background='/images/fondopes.png';
+		}else	{document.getElementById('men5').style.display='none';
+			document.getElementById('menu5').background='/images/fondopes.png';
+		}
+	}
+	
+	
+	
+}
+
+
+</script>
+</body>
+</html>

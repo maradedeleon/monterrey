@@ -1,0 +1,60 @@
+<div id="fondrepo">
+<br />
+<br />
+<br />
+
+<center>
+<% form_tag :action=>'hr03' do %>
+<table>
+<tr><td align="center" colspan="2"><h3>Kardex Histórico por Producto (h03)</h3></td></tr>
+<tr>
+   <td> Fecha desde</td>
+   <td><%= select_date Date.current,:prefix=>"fecha1_", :start_year=>1980 %></td>
+</tr>
+
+<tr>
+   <td> Fecha hasta</td>
+   <td><%= select_date Date.current,:prefix=>"fecha_", :start_year=>1980 %></td>
+</tr>
+<tr><td>Cliente </td>
+	<td><%= session[:usuario].cliente.nombre if session[:usuario].cliente_id.to_i>0 %>
+	<%= collection_select(:cliente,:id,
+               Cliente.nombres_ordenados,
+                                  :id,
+                                  :nombre,
+                                  {:include_blank => 'Todos'},
+                                  {:onChange => remote_function(:url =>{:action => "colocar_productos" },:with => "'cliente=' + this.value")}) if session[:usuario].cliente_id.to_i==0 %>
+</td>
+</tr>
+<tr><td rowspan="2">Producto</td>
+
+	<td>
+	     <% if session[:usuario].cliente_id.to_i>0 %>
+
+		<%= select(:inventario, :descripcion1, Cliente.find(session[:usuario].cliente_id).inventarios.collect(&:descripcion_up).uniq.sort, {:include_blank=>"Todos"}, {:onChange => remote_function(:url => { :action => "mostrar_productos1" }, :with => "'cliente=' + this.value")}) %>
+
+	<% else %>
+		<div id="seleccion_producto">
+		<%= collection_select(:inventario,:descripcion1, Inventario.productos_unicos, :descripcion, :descripcion, {:include_blank=>"Todos"}, {:onChange => remote_function(:url => { :action => "mostrar_productos1" }, :with => "'cliente=' + this.value")}) %>
+		</div>
+	<%end%>
+
+</td>
+  </tr>
+  <tr>
+  	 <td><div id="producto_"><%= text_field :inventario, :descripcion, :size=>70 %></div></td>
+  </tr>
+  <tr><td>
+  Bodega</td><td> <%= select :bodega, :id, Inventario.bodega1_hash, {:include_blank => 'Todas'} %>
+   <%= image_tag('print.png') %> <%= radio_button :formato,:dato,0,:checked=>true%>
+    <%= image_tag('excel.png') %> <%= radio_button :formato,:dato,1%><%= submit_tag "->" %></td></tr>
+ 
+
+
+</table>
+</td>
+</tr>
+</table>
+<% end %>
+</center>
+</div>

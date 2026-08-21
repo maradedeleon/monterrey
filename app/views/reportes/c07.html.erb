@@ -1,0 +1,26 @@
+<div id="fondrepo">
+<br />
+<br />
+<br />
+<br />
+<center>
+<table>
+<tr><td align="center" colspan="2"><h3>Reporte de Daños (c07)</h3></td></tr>
+<% form_tag :action=>'m07' do %>
+<tr><td>Cliente </td>
+	<td><%= session[:usuario].cliente.nombre if session[:usuario].permiso!=0 and session[:usuario].permiso!=4 and session[:usuario].permiso!=5 %>
+	<%= collection_select(:cliente, :id, Cliente.nombres_ordenados,:id, :nombre, {:include_blank => 'Todos'}) if session[:usuario].permiso==0 or session[:usuario].permiso==4 or session[:usuario].permiso==5 %></td>
+</tr>
+
+<tr><td>Producto</td>
+	<td><%= collection_select(:inventario, :descripcion, Inventario.find_by_sql("select distinct descripcion from inventarios order by 1"), :descripcion, :descripcion, {:include_blank => 'Todos'})%></td>
+  </tr>
+ 
+<% end %>
+
+</table>
+</td>
+</tr>
+</table>
+</center>
+</div>

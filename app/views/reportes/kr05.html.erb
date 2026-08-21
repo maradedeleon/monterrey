@@ -1,0 +1,165 @@
+
+<center>
+<table>
+<tr><td></td>
+<td align="Center">
+
+  <h1>Kardex por Orden de Compra</h1>
+  <h1>Monterrey Logistics de Guatemala, S.A.</h1>
+  <% if @cliente_id!="" %>
+	<h2>CLIENTE: <%= @inventarios.first.cliente.nombre rescue nil %></h2>
+  <% end %>
+  <% if @orden!="" %>
+	<h2>ORDEN DE COMPRA: <%= @inventarios.first.orden_compra rescue nil %></h2>
+  <% end %>
+  
+  <% if @bodega_id!="" %>
+	<h2>BODEGA: <%= @inventarios.first.bodega_texto rescue nil %></h2>
+  <% end %>
+<% a=0 %>
+  </td>
+</tr>
+<tr><td colspan="2">
+ <table id="tabrepo">
+   
+  <tr>
+    <td> </td>
+<% if @cliente_id=="" %>
+	<th>Cliente</th>
+<% end %>
+
+<% if @bodega_id=="" %>
+	<th>Bodega</th>
+<% end %>
+    <th>Póliza</th>
+    <th>Factura</th>
+	<th>Descripci&oacute;n</th>
+   	<th>Fecha</th>
+	<th>Documento</th>
+	<th colspan="3">Unidades<br />Saldo/Entradas</th>
+	<th colspan="3">Tarimas<br />Saldo/Entradas</th>
+	<th>Peso Total</th>
+   <th>Lote</th>
+   <th>Código Producto</th>
+	
+	<% if @metrosi>0 or @metrosd>0 %>
+	<th colspan="3">MT2</th>
+	<% end %>
+	<th>Observaciones</th>
+  </tr>
+
+   <% factura_inventario = @inventarios.group_by{|i| i.orden_compra}%>
+  <% factura_inventario.each do |orden_compra, inventarios| %>
+     <tr>
+	<td colspan="<%= @columnas+1 %>" ></td>
+	<th align="right"><%= orden_compra%></th>
+</tr>
+ <% mal="class='me'" %>
+  <% for inventario in inventarios %>
+
+    <tr <%= mal if (inventario.status==2 or @unico=="si" or inventario.bodega==0) %> >
+	<td><%= a=a+1 %></td>
+	
+<% if @cliente_id=="" %>
+	<td><%= inventario.cliente.nombre rescue " "%></td>
+<% end %>
+
+<% if @bodega_id=="" %>
+    <td><%= inventario.bodega_texto rescue " "%></td>
+<% end %>
+    <td><%= inventario.poliza rescue " "%></td>
+    <td><%= inventario.factura rescue " "%></td>
+			<td align="center"><%= inventario.descripcion  rescue " "%></td>
+   	<td align="center"><%= fesp inventario.ingreso  rescue " "%></td>
+	<td><%= inventario.documentor rescue " "%></td>
+	<td align="right"><%= inventario.saldo_unidades rescue " "%></td><td align="right">/</td><td align="right"><%= inventario.unidades rescue " "%></td>
+	<td align="right"><%= inventario.saldo_tarimas rescue " "%></td><td align="right">/</td><td align="right"><%= inventario.tarimas rescue " "%></td>
+	<td align="right"><%= inventario.peso_total rescue " "%></td>
+	<td align="right"><%= inventario.lotes rescue " "%></td>
+   <td align="right"><%= inventario.codigo_producto rescue " "%></td>
+	<% if @metrosi>0 or @metrosd>0 %>
+	<td align="right"><%= inventario.saldo_metros_cuadrados  rescue " "%></td><td align="right">/</td><td align="right"><%= inventario.metros_cuadrados  rescue " "%></td>
+	<% end %>
+	<td><div title='<%= inventario.observ rescue ""%><%= " - "+inventario.observgen rescue "" %>'><%= inventario.observ[0..30] rescue " "%><%= "<br>"+inventario.observgen[0..30] rescue " "%></div></td>
+
+ </tr>
+
+<% if inventario.detalles.size>0 %>
+
+
+	<% for detalle in inventario.detalles %>
+		<tr id="fila">
+			<td colspan="<%= @columnas+1 %>" align="right"><b>Salidas</b></td>
+			<td align="center"><b><%= fesp detalle.fecha  rescue " "%></b></td>
+			<td><b><%= detalle.documentor rescue " "%></b></td>
+			<td align="right" colspan="3"><b><%= detalle.unidades rescue " "%></b></td>
+			<td align="right" colspan="3"><b><%= detalle.tarimas rescue " "%></b></td>
+			<td align="right"><b><%= detalle.peso_total rescue " "%></b></td>
+			<td align="right"><%= detalle.inventario.lotes rescue " "%></td>
+         <td align="right"><%= detalle.inventario.codigo_producto rescue " "%></td>
+
+			<% if @metrosi>0 or @metrosd>0 %>
+				<td align="right" colspan="3"><b><%= detalle.metros_cuadrados  rescue " "%></b></td>
+			<% end %>
+			<td colspan="3"><b><%= detalle.observ rescue " "%></b></td>
+		</tr>
+	<% end %>
+   
+<% end %>
+<!--  <tr><td class="linea">&nbsp;</td></tr>-->
+
+
+
+  <% end %>
+
+<% if inventario.ajustes.size>0 %>
+	<% for ajuste in inventario.ajustes %>
+	<tr <%= 'id="fila_ajuste_mas"' if ajuste.tarimas>0 %> <%= 'id="fila_ajuste_menos"' if ajuste.tarimas<0 %>>
+			<td colspan="<%= @columnas+1 %>" align="right"><b>Ajuste Tarimas</b></td>
+			<td align="center"><b><%= fesp ajuste.fecha  rescue " "%></b></td>
+			<td><b></td>
+			<td align="right"><b></b></td>
+			<td align="right"><b><%= '+' if ajuste.tarimas>0 %><%= ajuste.tarimas rescue " "%></b></td>
+			<td><b></b></td>
+			<td align="right"><b></b></td>
+			<td align="right"><b></b></td>
+			<td><b></b></td>
+		</tr>
+
+	<% end %>
+<% end %>
+
+<tr class="totales">
+	<td colspan="<%= @columnas+1 %>"></td>
+	<td></td>
+	<td align="right"  color="white">Totales ...........</td>
+
+	<td align="right" color="white"><%= inventarios.collect(&:saldo_unidades).sum rescue nil%></td><td align="right">/</td><td align="right"><%= inventarios.collect(&:unidades).sum rescue nil%></td>
+	<td align="right" ><b><%= inventarios.collect(&:saldo_tarimas).sum rescue nil%></td><td align="right">/</td><td align="right"><%= inventarios.collect(&:tarimas).sum rescue nil%></b></td>
+	<td align="right"><%= inventarios.collect(&:peso_total).sum rescue 0.0%></td>
+	<td></td><td></td>
+	<% if @metrosi>0 or @metrosd>0 %>
+	<td align="right"><%= inventarios.collect(&:saldo_metros_cuadrados).sum  rescue " "%></td><td align="right">/</td><td align="right"><%= inventarios.collect(&:metros_cuadrados).sum  rescue " "%></td>
+<% end %>
+	</tr>  
+
+<% end %>
+ <tr class="totales">
+	<td colspan="<%= @columnas+1 %>"></td>
+	<td></td>
+	<td align="right"  color="white">Totales Generales</td>
+
+	<td align="right" color="white"><%= @inventarios.collect(&:saldo_unidades).sum rescue nil%></td><td align="right"  color="white">/<td align="right"  color="white"><%= @inventarios.collect(&:unidades).sum rescue nil%></td>
+	<td align="right" ><b><%= @inventarios.collect(&:saldo_tarimas).sum rescue nil%><td align="right"  color="white">/<td align="right"  color="white"><%= @inventarios.collect(&:tarimas).sum rescue nil%></b></td>
+			<td align="right"><%= @inventarios.collect(&:peso_total).sum rescue 0.0%></td>
+	<td></td><td></td>			
+	<% if @metrosi>0 or @metrosd>0 %>
+	<td align="right"><%= @inventarios.collect(&:saldo_metros_cuadrados).sum  rescue " "%><td align="right"  color="white">/<td align="right"  color="white"><%= @inventarios.collect(&:metros_cuadrados).sum  rescue " "%></td>
+<% end %>
+	     </tr>    
+  </table> 
+</td></tr>
+
+</table>
+
+  </center>

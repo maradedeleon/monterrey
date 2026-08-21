@@ -1,0 +1,76 @@
+
+
+<table border="1" width="95%" style="font-size: 12px">
+ <tr align="center"><th colspan="3" id="titu">P&oacute;liza</th><th colspan="14" id="titu">Producto</th></tr>
+  <tr align="center">
+<th></th>
+	<th>Fecha</th>
+	<th>P&oacute;liza</th>
+	<th>Registro</th>
+	<th>Producto</th>
+	<th>Presentación</th>
+	<th>Unidades</th>
+	<th>Tarimas</th>
+	<th>Peso Unitario</th>
+	<th>Código</th>
+	<th>Valor CIF</th>
+	<th>Lote</th>
+	<th>Vencimiento</th>
+	<th>Peso Total</th>
+	<th>Metros Cuadrados</th>
+	<% if session[:usuario].permiso==0%>
+	<th></th>
+	<% end %>
+	 <th></th>
+  </tr>
+ <% @inventarios.each do |inventario| %> 
+ 	<tr align="center"> 
+		<td><%= link_to image_tag("add.png"), :controller=>"detalles",:action=>"new", :id=>inventario.id %></td>
+		<td><%= fesp inventario.ingreso %></td>
+	  	<td><%=link_to inventario.poliza,edit_inventario_path(inventario) %></td>
+	  	<td><%=h inventario.orden_ml %></td>
+	  	<td><%=h inventario.descripcion %></td>
+	  	<td><%=h inventario.presentacion %></td>
+	  	<td><%=h inventario.saldo_unidades %>/<%=h inventario.unidades %></td>
+	  	<td><%=h inventario.saldo_tarimas %>/<%=h inventario.tarimas %></td>
+	  	<td><%=h inventario.peso_unitario %></td>
+	  	<td><%=h inventario.codigo_producto %></td>
+	  	<td><%=h inventario.valor_cif %></td>
+		<td><%=h inventario.lotes %></td>
+	  	<td><%=fesp inventario.fecha_vencimiento %></td>
+		<td><%=h inventario.peso_total rescue nil%></td>
+		<td><%=h inventario.saldo_metros_cuadrados %>/<%=h inventario.metros_cuadrados %></td>
+		<% if session[:usuario].permiso==0%>
+		<td><%= link_to image_tag("ajustes1.png"), :controller=>"ajustes", :action=>"new", :inventario=>inventario.id %></td>
+		<% end %>
+		<% orden=Orden.find(:first,:conditions=>["orden = ?",inventario.orden_ml]) %>
+        		<% if !orden.nil? %>
+	      		<% if orden.impreso.to_i==1 %>
+	      			<% @impreso=1 %>
+		   		<% else %>
+	      			<% @impreso=0 %>
+	     			<% end %>
+     			<% else %>
+     				<% @impreso=0 %>
+	  			<% end %>
+		<td><%= link_to image_tag("x.png"), inventario, :confirm => 'Está seguro de eliminarlo?', :method => :delete if @impreso==0 %></td>
+	</tr>
+
+<% end %>
+<tr>
+
+				<th colspan=3>Totales ...</th>
+	  	<th><%=h @inventarios.size %></th>
+	  	<th></th>
+	  	<th></th>
+	  	<th><%=h @inventarios.collect(&:saldo_unidades).sum rescue nil %>/<%=h @inventarios.collect(&:unidades).sum rescue nil %></th>
+	  	<th><%=h @inventarios.collect(&:saldo_tarimas).sum rescue nil%>/<%=h @inventarios.collect(&:tarimas).sum rescue nil%></th>
+	  	<th></th>
+	  	<th></th>
+	  	<th><%=h @inventarios.collect(&:valor_cif).sum rescue nil%></th>
+		<th></th>
+	  	<th></th>
+	 	<th><%=h @inventarios.collect(&:peso_total).sum rescue nil%></th>
+	  	<th><%=h @inventarios.collect(&:saldo_metros_cuadrados).sum rescue nil%>/<%=h @inventarios.collect(&:metros_cuadrados).sum rescue nil%></th>
+</tr>
+</table>

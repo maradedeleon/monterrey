@@ -1,0 +1,170 @@
+ <div id="menu"  class="noprint">
+<table border="0" width="100%">
+<tr>
+    <td width="276"><img src="/images/logo.png" />    </td>
+	<td valign="center" align="left">
+         <table border="0" cellpadding="0" cellspacing="0">
+         <tr valign="top">
+              <td align="center"><img src="/images/aplicacion2.png" /> </td>
+         </tr>
+         <tr>
+             <td>
+                  <table cellpadding="0" cellspacing="0" border="0" width="700"  background="/images/barras.png" align="right" style="color: white">
+                  <tr align="center">
+                       <td height="50">
+                           <table border="0" cellpadding="0" cellspacing="0">
+                           <tr align="center">
+
+                               <td width="110" id="menu2" onClick="abrir(2);" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor=''"  style="cursor:pointer;">         <a href="#">Transacciones</a>
+                               </td>
+              					<td width="110" id="menu3" onClick="abrir(3);" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor=''" style="cursor:pointer;">             <a href="#">Reportes</a>
+                                </td>
+              					<td width="110" id="menu4" onClick="abrir(4);" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor=''" style='cursor:pointer;'><a href="#">Controles</a>
+                                </td>
+              <td width="120" id="menu5" onClick="abrir(5);"  onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor=''"  style='cursor:pointer;'><a href="#">Kardex</a></td>
+              <td width="120" id="menu6" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor=''"  style='cursor:pointer;'><a href="/login">Cerrar Sesión</a></td>
+
+               <td width="20"></td>
+      </tr>
+      
+      
+       </table>
+              </td>
+      </tr>
+       </table></td>
+      </tr>
+    
+    
+      
+       
+    </table></td> 
+ <td align="left" valign="top"><font color="white" size="1"><%= session[:usuario].usu.upcase%> - <%= session[:usuario].cliente.nombre rescue "TODOS"%><br><b>&Uacute;ltimo Inicio de Sesi&oacute;n</b><br> <%=fhesp session[:usuario].sesion_ant%>
+<br>
+<b>Visitas: </b><%= session[:usuario].visitas %>
+ </font></td>
+    </tr>
+    </table>
+
+   
+ <div id="men1" style="position: absolute; z-index:0; left: 350px; top: 111px; display: none;">
+</div>
+  
+     <div id="men2" style="position: absolute; z-index:0; left: 350px; top: 111px; display: none;">
+    <table border="0" width="125" bgcolor="#062553">
+     <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"onclick="window.open('/productos','_self')" style='cursor:pointer;'>
+    Creaci&oacute;n Productos</td></tr>
+   
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" onClick="window.open('/clientes','_self')" style='cursor:pointer;'>
+    Por Cliente</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"onclick="window.open('/reportes/p05','_self')" style='cursor:pointer;'>
+    Ordenes</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"onclick="window.open('/reportes/p09','_self')" style='cursor:pointer;'>
+    Etiquetas</td></tr>
+<tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"onclick="window.open('/ingreson','_self')" style='cursor:pointer;'>
+    Ingreso</td></tr>
+    <tr>
+    <td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"onclick="window.open('/salida','_self')" style='cursor:pointer;'>
+Salida</td></tr>
+    </table>
+    </div>
+      
+   <div id="men3" style="position: absolute; z-index:0; left: 460px; top: 111px; display: none;">
+    <table border="0" width="130" bgcolor="#062553">
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" onClick="window.open('/reportes/p01','_self')" style='cursor:pointer;'>
+ Ingresos D&iacute;a</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"  onclick="window.open('/reportes/p03','_self')" style='cursor:pointer;'>
+    Salidas D&iacute;a</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"  onclick="window.open('/reportes/p02','_self')" style='cursor:pointer;'>
+  Ingresos - Fecha</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"  onclick="window.open('/reportes/p04','_self')" style='cursor:pointer;'>
+  Salidas - Fecha</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"  onclick="window.open('/reportes/p07','_self')"  style='cursor:pointer;'>
+   Da&ntilde;os</td></tr>
+       <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"  onclick="window.open('/reportes/h01','_self')"  style='cursor:pointer;'>
+  Inventario Histórico</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"  onclick="window.open('/reportes/ocupacion','_self')"  style='cursor:pointer;'>
+  Reporte de Ocupación Semanal</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"  onclick="window.open('/reportes/ocupacion_mensual','_self')"  style='cursor:pointer;'>
+  Reporte de Ocupación Mensual</td></tr>
+<tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"  onclick="window.open('/reportes/h02','_self')"  style='cursor:pointer;'>
+  Kardex Histórico</td></tr>
+
+    </table>
+    </div>
+
+ <div id="men4" style="position: absolute; z-index:0; left: 580px; top: 111px; display: none;">
+    <table border="0" width="150" bgcolor="#062553">
+     <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/c02','_self')"  style='cursor:pointer;'>
+ Inventario P&oacute;liza</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/c03','_self')" style='cursor:pointer;'>
+   Inventario Producto</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/i01','_self')" style='cursor:pointer;'>
+   Inventario Lote</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/i02','_self')" style='cursor:pointer;'>
+   Inventario Código</td></tr>
+   
+       <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/i03','_self')" style='cursor:pointer;'>
+   Inv. Presentación</td></tr>
+
+       <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/i04','_self')" style='cursor:pointer;'>
+   Inventario Factura</td></tr>  <tr><td><hr></td></tr>
+ <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/i05','_self')" style='cursor:pointer;'>
+   Inv. Orden Compra</td></tr>  
+ <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/i06','_self')" style='cursor:pointer;'>
+   Inv. Almacenes</td></tr>
+
+<tr><td><hr></td></tr>
+   <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/c09','_self')" style='cursor:pointer;'>
+   Inventario Cliente</td></tr>
+   
+       
+    </table>
+    </div>
+
+ <div id="men5" style="position: absolute; z-index:0; left:690px; top: 111px; display: none;">
+    <table border="0" width="130" bgcolor="#062553">
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"  
+onclick="window.open('/reportes/c05','_self')" style='cursor:pointer;'>
+    Kardex P&oacute;liza</td></tr>
+
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/c04','_self')" style='cursor:pointer;'>
+    Kardex Producto</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/k01','_self')" style='cursor:pointer;'>
+    Kardex Lote</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/k02','_self')" style='cursor:pointer;'>
+    Kardex Código</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/k03','_self')" style='cursor:pointer;'>
+    Kardex Presentación</td></tr>
+    <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/k04','_self')" style='cursor:pointer;'>
+
+    Kardex Factura</td></tr>
+   <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'" 
+onclick="window.open('/reportes/k05','_self')" style='cursor:pointer;'>
+    Kardex Orden Compra</td></tr>
+        <tr><td bgColor="#062553" onMouseOver="this.bgColor='#9EE501'" onMouseOut="this.bgColor='#062553'"
+onclick="window.open('/reportes/kardex','_self')" style='cursor:pointer;'>
+    DESCARGAR KARDEX</td></tr>
+</table>
+    </div>
+
+
+    
+</div>
+    </div>
+
+
+

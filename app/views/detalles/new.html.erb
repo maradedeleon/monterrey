@@ -1,0 +1,10 @@
+<h1>Añadiendo Registro para <%= @detalle.inventario.poliza%></h1>
+<% form_for(@detalle,:method=>"post") do |f| %>
+  <%= f.error_messages %>
+  <%= render :partial=>"edit" ,:locals=>{:f=>f} %>
+  <p>
+    <%= f.submit 'Añadir Registro' %>
+ </p>
+<% end %>
+ <%= render :partial=>"poliza" if @detalles%>
+

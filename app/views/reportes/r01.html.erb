@@ -1,0 +1,177 @@
+
+<center>
+<table>
+<tr><td><img src="/images/logocc.jpg"></td>
+<td align="Center">
+  <h1>Reporte de Ingresos Diarios</h1>
+  <h1>Monterrey Logistics de Guatemala, S.A.</h1>
+  <h2> <%="Bodega: "+@inventarios.first.bodega_texto rescue nil if @bodega_id!="" %></h2>
+ <h2><%="Cliente: "+@inventarios.first.cliente.nombre rescue nil if @cliente_id!="" %></h2>
+</td>
+</tr>
+<tr><td> </td><td align="Center">
+<% a=0 %>
+  <h2>Del día <%= fespl @fecha_ini %></h2>
+</td></tr>
+<tr><td colspan="2">
+  <table id="tabrepo">
+  <tr>
+    <th>No.</th>
+    <% if @bodega_id=="" %>
+    <th>Bodega</th>
+    <% end %>
+<%  if @cliente_id=="" %>
+    <th>Cliente</th>
+<% end %>
+    <th># Registro</th>
+    <th># Póliza</th>
+    <th># Contenedor</th>
+    <th>Ubicación Física</th>
+    <th>Producto</th>
+    <th>Cantidad</th>
+    <th>Tarimas</th>
+    <th>Peso/Kg.</th>
+    <th>Valor CIF</th>
+	<% if @metros>0 %>
+	<th>MT2</th>
+	<% end %>
+
+<% if @codigo>0 %>
+        <th>Codigo Producto</th>
+<% end %>
+<th>Lote</th>
+
+<% if @pedido>0 %>
+        <th>No. Pedido</th>
+<% end %>
+
+<% if @factura>0 %>
+        <th>Factura</th>
+<% end %>
+
+
+<% if @serie>0 %>
+        <th>No. Serie</th>
+<% end %>
+
+<% if @espesor>0 %>
+        <th>Espesor</th>
+<% end %>
+<% if @dureza>0 %>
+        <th>Dureza</th>
+<% end %>
+<% if @modelo>0 %>
+        <th>Modelo</th>
+<% end %>
+<% if @calibre>0 %>
+        <th>Calibre</th>
+<% end %>
+
+    <th>Status</th>
+    <% if (session[:usuario].cliente.catalogo rescue 0)==1 %>
+       <th>Hora</th>
+    <% end %>
+    
+  </tr>
+  <% mal="class='me'" %>
+  <% for inventario in @inventarios %>
+    <tr <%= mal if inventario.status==2 %> >
+	<td><%= a=a+1 %></td>
+    <% if @bodega_id=="" %>
+       <td><%= inventario.bodega_texto rescue " "%></td>
+    <% end %>
+<%  if @cliente_id=="" %>
+    <td><%= inventario.cliente.nombre rescue " "%></td>
+<% end %>
+    <td><%= inventario.orden_ml rescue nil %></td>
+    <td><%= inventario.poliza rescue nil %></td>
+    <td><%= inventario.contenedor rescue nil %></td>
+    <td><%= inventario.posicion rescue nil %></td>
+    <td><%= inventario.descripcion rescue nil %></td>
+    <td align="right"><%= inventario.unidades rescue nil %></td>
+    <td align="right"><%= inventario.tarimas rescue nil %></td>
+    <td align="right"><%= inventario.peso_total rescue " " %></td>
+    <td align="right"><%= inventario.valor_cif  rescue " "%></td>
+	<% if @metros>0 %>
+	<td align="right"><%= inventario.metros_cuadrados  rescue " "%></td>
+	<% end %>
+
+<% if @codigo>0 %>
+       <td><%= inventario.codigo_producto rescue " "%></td>
+<% end %>
+       <td><%= inventario.lotes rescue " "%></td>
+<% if @pedido>0 %>
+       <td><%= inventario.no_pedido rescue " "%></td>
+<% end %>
+
+<% if @factura>0 %>
+       <td><%= inventario.factura rescue " "%></td>
+<% end %>
+
+<% if @serie>0 %>
+       <td><%= inventario.no_serie rescue " "%></td>
+<% end %>
+<% if @espesor>0 %>
+       <td><%= inventario.espesor rescue " "%></td>
+<% end %>
+  
+<% if @dureza>0 %>
+       <td><%= inventario.dureza rescue " "%></td>
+<% end %>
+<% if @modelo>0 %>
+       <td><%= inventario.no_modelo rescue " "%></td>
+<% end %>
+<% if @calibre>0 %>
+       <td><%= inventario.calibre rescue " "%></td>
+<% end %>
+
+
+
+    <td><%= inventario.status_texto rescue "&nbsp;"%></td>
+    <td>  <%= fhesp inventario.created_at  rescue " " if (session[:usuario].cliente.catalogo rescue 0)==1 %></td>
+    </tr>
+  <% end %>
+  <tr>
+  <td></td>
+<% if @bodega_id=="" %>
+       <td></td>
+    <% end %>
+<%  if @cliente_id=="" %>
+<td></td>
+<% end %>
+<th colspan="5" align="center">Totales</th>
+
+<th align="right"> <%= @inventarios.collect(&:unidades).sum rescue nil %></th>  
+<th align="right"> <%= @inventarios.collect(&:tarimas).sum rescue nil %></th>  
+<th align="right"> <%= @inventarios.collect(&:peso_total).sum rescue nil %></th>  
+<th align="right"> <%= @inventarios.collect(&:valor_cif).sum rescue nil %></th> 
+<% if @metros>0 %>
+	<th align="right"><%= @inventarios.collect(&:metros_cuadrados).sum  rescue " "%></th>
+<% end %>
+ <td colspan="2"></td>
+</tr>
+  </table> 
+</td></tr>
+
+<tr><td align="center">
+<table  id="tabrepo">
+<tr>
+ 
+<th colspan="3">Resumen de Contenedores </th>
+<tr>
+<th>Contenedor</th><th>Cantidad</th><th>Ordenes</th><tr>
+ <% for conte in @resumen_cont %>
+<tr>
+<td>
+<%= conte[0] %>
+</td>
+<td align="right"><%= conte[1] %></td>
+<td align="left"><%= conte[2] %></td>
+</tr>
+<% end %>
+<tr>
+<th>Total</th>
+<th><%= @total_cont %></th>
+</tr>
+</table>
+  </center>

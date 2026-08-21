@@ -1,0 +1,25 @@
+<table>
+  <tr>
+    <th>Fecha</th>
+    <th>Unidades</th>
+    <th>Tarimas</th>
+    <th>Registro</th>
+	<th>Poliza Salida</th>
+	<th>Peso_total</th>
+	<th>Valor_CIF</th>
+  </tr>
+
+<% @movimientos.each do |movimiento| %>
+  <tr>
+    <td><%=h movimiento.fecha %></td>
+    <td align="right"><%=h movimiento.unidades %></td>
+    <td align="right"><%=h movimiento.tarimas %></td>
+    <td><%=h movimiento.documento %></td>
+	<td><%=h movimiento.poliza_salida %></td>
+	<td><%=h movimiento.peso_total %></td>
+	<td><%=h movimiento.valor_cif %></td>
+    <td><%= link_to image_tag('x.png'), movimiento, :confirm => '¿Esta seguro?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
