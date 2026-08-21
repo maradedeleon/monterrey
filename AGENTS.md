@@ -248,5 +248,28 @@ Durante esta fase:
 
 La tarea inicial es comprender el sistema existente y producir un plan de modernización fundamentado en el código real.
 
-Monterrey moderno continuará utilizando SQLite.
-No se contempla migración a PostgreSQL.
+## Decisiones técnicas confirmadas
+
+### Base de datos
+
+La aplicación modernizada de MONTERREY continuará utilizando SQLite.
+
+No se contempla una migración a PostgreSQL ni a otro motor como parte de esta modernización.
+
+El objetivo es modernizar Ruby, Rails, arquitectura, seguridad, frontend y demás componentes manteniendo SQLite como motor de datos.
+
+Para la fase de análisis en la Mac:
+
+- `db/EsquemaBaseDeDatos.txt` es la fuente de verdad del esquema actual.
+- Este archivo fue generado a partir de la base SQLite real del servidor.
+- `db/schema.rb` y `db/migrate/` son históricos y pueden estar incompletos o desactualizados.
+- No asumir que la herramienta `sqlite3` está instalada localmente.
+- No instalar SQLite ni modificar `db/development.sqlite3` sin autorización expresa.
+
+### Migración de datos
+
+No diseñar planes de migración SQLite → PostgreSQL.
+
+Las pruebas, modelos, índices y optimizaciones de la aplicación moderna deben diseñarse para SQLite.
+
+Si en el futuro se evaluara otro motor de base de datos, sería un proyecto independiente y requeriría autorización expresa.
